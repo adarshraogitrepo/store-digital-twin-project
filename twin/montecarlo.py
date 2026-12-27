@@ -43,7 +43,7 @@ def calibration_data(seeds, every=15, limits=(0.0, 10000.0), days=30, n_paths=30
     """Would past warnings have been right?
 
     One shop has only a few cash dips, so several shops are generated with different seeds.
-    From many past dates in 2025, the twin predicts the next 30 days without seeing them,
+    From many past dates in 2026, the twin predicts the next 30 days without seeing them,
     and the prediction is compared with what that shop's cash really did.
     """
     from .build import build_twin, forecast_uncertainty
@@ -60,7 +60,7 @@ def calibration_data(seeds, every=15, limits=(0.0, 10000.0), days=30, n_paths=30
         actual = cash_history(data, OPENING_CASH)
         last = actual.index[-1] - pd.Timedelta(days=days)
         model = trained = None
-        for d in pd.date_range("2025-01-05", last, freq=f"{every}D"):
+        for d in pd.date_range("2026-01-05", last, freq=f"{every}D"):
             if model is None or (d - trained).days >= 90:  # retrain each quarter, on the past only
                 hist = History(build_panel(as_of(data, d)))
                 model, trained, unsure = Forecaster().fit(hist, step=5), d, forecast_uncertainty(hist)

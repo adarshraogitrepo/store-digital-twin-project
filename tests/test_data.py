@@ -62,9 +62,9 @@ def test_generated_shop_is_clean_and_plausible(raw, data):
 
 
 def test_as_of_hides_the_future(data):
-    d = as_of(data, "2025-06-15")
-    assert d["sales"]["date"].max() <= pd.Timestamp("2025-06-15")
+    d = as_of(data, "2026-06-15")
+    assert d["sales"]["date"].max() <= pd.Timestamp("2026-06-15")
     p = d["purchases"]
-    assert p["order_date"].max() <= pd.Timestamp("2025-06-15")
-    assert not (p["delivery_date"] > pd.Timestamp("2025-06-15")).any()
+    assert p["order_date"].max() <= pd.Timestamp("2026-06-15")
+    assert not (p["delivery_date"] > pd.Timestamp("2026-06-15")).any()
     assert np.isfinite(d["expenses"]["amount"]).all()

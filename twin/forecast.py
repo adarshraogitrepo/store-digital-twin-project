@@ -12,7 +12,7 @@ from .features import CATEGORICAL, FEATURES, History, make_rows
 QUANTILES = (0.1, 0.5, 0.9)
 SHORT = list(range(1, 15))                           # main horizon: 14 days
 TRAIN_HORIZONS = SHORT + [21, 28, 35, 49, 63, 77, 90]   # a few long ones for the 90-day twin
-# chosen on data before 22 May 2025, i.e. before the backtest periods we report
+# chosen on data before 16 May 2026, i.e. before the backtest periods we report
 PARAMS = dict(objective="quantile", learning_rate=0.05, num_leaves=8, min_child_samples=300,
               subsample=0.8, subsample_freq=1, colsample_bytree=0.8, n_estimators=200,
               random_state=0, deterministic=True, force_row_wise=True, verbose=-1)

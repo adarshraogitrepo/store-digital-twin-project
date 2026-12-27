@@ -6,8 +6,9 @@ Produces the same kind of files a real shop could export:
   expenses.csv   date, category, amount
   stock.csv      date, product, closing_stock, expired_units
   products.csv   product master (cost, MRP, category, shelf life, supplier)
+  bills.csv, peers.csv   itemised bills and neighbouring shops (see shopper_gen.py)
 and, for testing only (never given to a model):
-  truth_demand.csv, truth.json   true demand rate, lost sales, true elasticities
+  truth_demand.csv, truth_customers.csv, truth.json   true demand rate, lost sales, true elasticities
 
 Why synthetic: the true elasticity, true demand and lost sales are known, so every
 model can be checked against ground truth. Sales are *censored* by stock-outs,
@@ -34,7 +35,7 @@ def _round_price(p, mrp):
     return float(max(p, 1))
 
 
-def generate(seed: int = 7, out_dir: str | None = "data", verbose: bool = True):
+def generate(seed: int = 7, out_dir: str | None = "data", verbose: bool = True, shoppers: bool = False):
     rng = np.random.default_rng(seed)
     days = pd.date_range(START, END)
     n = len(days)
@@ -154,9 +155,19 @@ def generate(seed: int = 7, out_dir: str | None = "data", verbose: bool = True):
     products = pd.DataFrame([{k: p[k] for k in ["name", "category", "cost", "mrp", "ref_price", "shelf_life", "supplier"]}
                              for p in PRODUCTS]).rename(columns={"name": "product"})
 
-    if out_dir is None:      # used by the evaluation, which needs many shops in memory only
+    if out_dir is None and not shoppers:      # used by the evaluation, which needs many shops in memory only
         return dict(sales=sales, purchases=purchases, expenses=expenses, stock=stock, products=products, truth=truth)
+    from .shopper_gen import NEW_PRODUCTS, PAIRS, make_bills, make_peers
+    bills, customers = make_bills(sales, seed)
+    peers = make_peers(seed)
+    everything = dict(sales=sales, purchases=purchases, expenses=expenses, stock=stock, products=products,
+                      bills=bills, peers=peers, truth=truth, truth_customers=customers)
+    if out_dir is None:
+        return everything
     os.makedirs(out_dir, exist_ok=True)
+    bills.to_csv(f"{out_dir}/bills.csv", index=False)
+    peers.to_csv(f"{out_dir}/peers.csv", index=False)
+    customers.to_csv(f"{out_dir}/truth_customers.csv", index=False)
     sales.to_csv(f"{out_dir}/sales.csv", index=False)
     purchases.to_csv(f"{out_dir}/purchases.csv", index=False)
     expenses.to_csv(f"{out_dir}/expenses.csv", index=False)
@@ -165,6 +176,8 @@ def generate(seed: int = 7, out_dir: str | None = "data", verbose: bool = True):
     truth.to_csv(f"{out_dir}/truth_demand.csv", index=False)
     with open(f"{out_dir}/truth.json", "w") as f:
         json.dump({"elasticity": {p["name"]: p["elasticity"] for p in PRODUCTS},
+                   "pairs": [list(p) for p in PAIRS],
+                   "new_product_units_per_day": {p[0]: p[5] for p in NEW_PRODUCTS},
                    "opening_cash": OPENING_CASH, "seed": seed}, f, indent=2)
 
     if verbose:
@@ -174,7 +187,7 @@ def generate(seed: int = 7, out_dir: str | None = "data", verbose: bool = True):
         print(f"expenses=Rs{expenses.amount.sum():,.0f}  stockout share={(truth.lost_sales>0).mean():.1%}  "
               f"units lost={truth.lost_sales.sum()/max(1,truth.true_demand.sum()):.1%}  "
               f"expired units={stock.expired_units.sum()/max(1,sales.qty.sum()):.1%} of sold")
-    return dict(sales=sales, purchases=purchases, expenses=expenses, stock=stock, products=products, truth=truth)
+    return everything
 
 
 if __name__ == "__main__":

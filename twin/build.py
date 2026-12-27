@@ -21,7 +21,8 @@ from .simulator import LONG_LIFE, mean_from_quantiles
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA, MODELS, REPORTS = (os.path.join(ROOT, d) for d in ("data", "models", "reports"))
 AHEAD = 110         # forecast a little past 90 days so ordering near the end can look ahead
-DEMO_DATES = {"2025-10-01": "1 Oct 2025 (before Diwali)", "2025-12-31": "31 Dec 2025 (latest data)"}
+DIWALI, LATEST = "2026-10-20", "2026-12-26"
+DEMO_DATES = {DIWALI: "20 Oct 2026 (before Diwali)", LATEST: "26 Dec 2026 (latest)"}
 
 
 def fixed_cost_schedule(expenses, future):

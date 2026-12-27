@@ -13,7 +13,7 @@ def test_no_forecast_leakage(data):
     """Scramble all sales after the origin. If any feature changes, it was peeking."""
     panel = build_panel(data)
     changed = copy.deepcopy(panel)
-    o = 640                                       # 2 Oct 2025, so Diwali falls after the origin
+    o = 657                                       # 20 Oct 2026, so Diwali falls after the origin
     rng = np.random.default_rng(0)
     changed.qty.iloc[o + 1:] = rng.integers(0, 500, changed.qty.iloc[o + 1:].shape)
     changed.stockout.iloc[o + 1:] = True

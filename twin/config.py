@@ -5,8 +5,8 @@ approximate (lunar calendar) and can be edited freely.
 """
 from datetime import date
 
-START = date(2024, 1, 1)
-END = date(2025, 12, 31)
+START = date(2025, 1, 1)
+END = date(2026, 12, 26)
 
 # name, category, unit cost, MRP (None = loose item, market priced), reference price,
 # base units/day, TRUE price elasticity, shelf life in days (None = long), supplier
@@ -51,32 +51,31 @@ SUPPLIERS = {
     "S6": dict(name="Sweet maker", lead_mean=2.0, lead_sd=0.5, delay_p=0.18, credit_days=3),
 }
 
-# festival: date -> lift by product name or "category:<cat>" ; window = ramp-up days
-FESTIVALS = [
-    ("Sankranti", date(2024, 1, 14), 5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
-    ("Holi", date(2024, 3, 25), 6, {"Sweets box 250g": 2.2, "Cold drink 750ml": 1.4, "Chips": 1.5, "Chocolate bar": 1.4, "Milk 500ml": 1.3}),
-    ("Ugadi", date(2024, 4, 9), 5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
-    ("Eid", date(2024, 4, 11), 6, {"Sweets box 250g": 2.5, "Dry fruits pack": 2.0, "Milk 500ml": 1.5, "Sugar 1kg": 1.4}),
-    ("Raksha Bandhan", date(2024, 8, 19), 5, {"Sweets box 250g": 3.0, "Chocolate bar": 2.0}),
-    ("Ganesh Chaturthi", date(2024, 9, 7), 6, {"Sweets box 250g": 2.5, "Dry fruits pack": 1.4}),
-    ("Dussehra", date(2024, 10, 12), 5, {"Sweets box 250g": 1.9}),
-    ("Diwali", date(2024, 11, 1), 9, {"Sweets box 250g": 6.0, "Dry fruits pack": 4.0, "Sunflower oil 1L": 1.5,
-                                      "Sugar 1kg": 1.6, "Atta 5kg": 1.3, "Chocolate bar": 2.2, "Biscuits": 1.3}),
-    ("Sankranti", date(2025, 1, 14), 5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
-    ("Holi", date(2025, 3, 14), 6, {"Sweets box 250g": 2.2, "Cold drink 750ml": 1.4, "Chips": 1.5, "Chocolate bar": 1.4, "Milk 500ml": 1.3}),
-    ("Ugadi", date(2025, 3, 30), 5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
-    ("Eid", date(2025, 3, 31), 6, {"Sweets box 250g": 2.5, "Dry fruits pack": 2.0, "Milk 500ml": 1.5, "Sugar 1kg": 1.4}),
-    ("Raksha Bandhan", date(2025, 8, 9), 5, {"Sweets box 250g": 3.0, "Chocolate bar": 2.0}),
-    ("Ganesh Chaturthi", date(2025, 8, 27), 6, {"Sweets box 250g": 2.5, "Dry fruits pack": 1.4}),
-    ("Dussehra", date(2025, 10, 2), 5, {"Sweets box 250g": 1.9}),
-    ("Diwali", date(2025, 10, 20), 9, {"Sweets box 250g": 6.0, "Dry fruits pack": 4.0, "Sunflower oil 1L": 1.5,
-                                       "Sugar 1kg": 1.6, "Atta 5kg": 1.3, "Chocolate bar": 2.2, "Biscuits": 1.3}),
-    # 2026 dates: no sales history exists for these, they are only needed to look ahead
-    ("Sankranti", date(2026, 1, 14), 5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
-    ("Holi", date(2026, 3, 4), 6, {"Sweets box 250g": 2.2, "Cold drink 750ml": 1.4, "Chips": 1.5, "Chocolate bar": 1.4, "Milk 500ml": 1.3}),
-    ("Ugadi", date(2026, 3, 19), 5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
-    ("Eid", date(2026, 3, 21), 6, {"Sweets box 250g": 2.5, "Dry fruits pack": 2.0, "Milk 500ml": 1.5, "Sugar 1kg": 1.4}),
-]
+# festival -> (days of build-up, extra demand by product at the peak)
+_FESTIVAL_LIFTS = {
+    "Sankranti": (5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
+    "Holi": (6, {"Sweets box 250g": 2.2, "Cold drink 750ml": 1.4, "Chips": 1.5, "Chocolate bar": 1.4, "Milk 500ml": 1.3}),
+    "Ugadi": (5, {"Sweets box 250g": 1.8, "Sugar 1kg": 1.3}),
+    "Eid": (6, {"Sweets box 250g": 2.5, "Dry fruits pack": 2.0, "Milk 500ml": 1.5, "Sugar 1kg": 1.4}),
+    "Raksha Bandhan": (5, {"Sweets box 250g": 3.0, "Chocolate bar": 2.0}),
+    "Ganesh Chaturthi": (6, {"Sweets box 250g": 2.5, "Dry fruits pack": 1.4}),
+    "Dussehra": (5, {"Sweets box 250g": 1.9}),
+    "Diwali": (9, {"Sweets box 250g": 6.0, "Dry fruits pack": 4.0, "Sunflower oil 1L": 1.5, "Sugar 1kg": 1.6,
+                   "Atta 5kg": 1.3, "Chocolate bar": 2.2, "Biscuits": 1.3}),
+}
+# approximate dates; those after END have no sales history and are only used to look ahead
+_FESTIVAL_DATES = {
+    "Sankranti": [date(2025, 1, 14), date(2026, 1, 14), date(2027, 1, 15)],
+    "Holi": [date(2025, 3, 14), date(2026, 3, 4), date(2027, 3, 22)],
+    "Ugadi": [date(2025, 3, 30), date(2026, 3, 19), date(2027, 4, 7)],
+    "Eid": [date(2025, 3, 31), date(2026, 3, 21), date(2027, 3, 10)],
+    "Raksha Bandhan": [date(2025, 8, 9), date(2026, 8, 28)],
+    "Ganesh Chaturthi": [date(2025, 8, 27), date(2026, 9, 14)],
+    "Dussehra": [date(2025, 10, 2), date(2026, 10, 20)],
+    "Diwali": [date(2025, 10, 20), date(2026, 11, 8)],
+}
+# (name, date, build-up days, lifts), in date order
+FESTIVALS = sorted(((n, d, *_FESTIVAL_LIFTS[n]) for n, ds in _FESTIVAL_DATES.items() for d in ds), key=lambda f: f[1])
 
 # monthly fixed costs (rupees) and the day of month they are paid
 EXPENSES = {
@@ -89,7 +88,7 @@ EXPENSES = {
 }
 # once-a-year costs tied to a festival: name -> (category, amount, days before festival)
 FESTIVAL_EXPENSES = {"Diwali": ("diwali_bonus", 25000, 7)}   # staff bonus, gifts, decoration
-OPENING_CASH = 52000.0
+OPENING_CASH = 48000.0
 
 # How the (imperfect) shopkeeper reorders
 FORGET_P = 0.30        # chance of not noticing low stock on a given day
@@ -98,7 +97,7 @@ FESTIVAL_AHEAD = 14    # days before a festival when bulk buying starts
 FESTIVAL_BULK = 0.9    # share of the expected extra festival demand bought in advance
 
 # A product that customers slowly abandon (creates dead stock): name -> (start, demand multiplier)
-DECLINE = {"Shampoo bottle": (date(2025, 6, 1), 0.10)}
+DECLINE = {"Shampoo bottle": (date(2026, 6, 1), 0.10)}
 
 # Pricing rules
 MIN_MARGIN = 0.05            # never sell below cost x (1 + this)

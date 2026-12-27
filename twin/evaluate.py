@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from .build import DATA, DEMO_DATES, MODELS, REPORTS, load_or_build, twin_path
+from .build import DATA, DEMO_DATES, DIWALI, LATEST, MODELS, REPORTS, load_or_build, twin_path
 from .data_gen import generate
 from .elasticity import estimate
 from .features import FESTIVAL_FEATURES, PRICE_FEATURES, History
@@ -142,7 +142,7 @@ def eval_pricing(twins, true):
     rows, broken, checked = [], [], 0
     # stress test: the same shop, but with 60 days of stock of four products stuck on the shelf
     stuck = ["Tea powder 250g", "Toothpaste", "Chocolate bar", "Dry fruits pack"]
-    twins = dict(twins, **{"2025-10-01, overstocked": overstocked(twins["2025-10-01"], stuck)})
+    twins = dict(twins, **{f"{DIWALI}, overstocked": overstocked(twins[DIWALI], stuck)})
     for label, twin in twins.items():
         report = stock_report(twin)
         slow = tuple(report.index[report["status"] != "moving"])
@@ -165,18 +165,18 @@ def eval_pricing(twins, true):
 
 
 def eval_cash_fan(twins, data):
-    """Did real cash stay inside the predicted band? (1 Oct 2025 start: the twin has not seen what follows.)"""
+    """Did real cash stay inside the predicted band? (20 Oct 2026 start: the twin has not seen what follows.)"""
     from .config import OPENING_CASH
     from .io import cash_history
-    twin = twins["2025-10-01"]
+    twin = twins[DIWALI]
     band = summarise(simulate(twin))["band"]
     band["actual"] = cash_history(data, OPENING_CASH).reindex(band["date"]).to_numpy()
     seen = band.dropna()
     inside = ((seen["actual"] >= seen["p10"]) & (seen["actual"] <= seen["p90"])).mean()
-    save(pd.DataFrame([dict(start="2025-10-01", days=len(seen), inside_80pct_band=inside,
+    save(pd.DataFrame([dict(start=DIWALI, days=len(seen), inside_80pct_band=inside,
                             average_gap_to_middle=(seen["actual"] - seen["p50"]).abs().mean())]), "cash_fan_check")
     band.to_csv(os.path.join(REPORTS, "cash_fan.csv"), index=False)
-    ax, done = figure("cash_fan", "90-day cash forecast from 1 Oct 2025, against what happened", "", "Cash (Rs)", (8, 4.2))
+    ax, done = figure("cash_fan", "90-day cash forecast from 20 Oct 2026, against what happened", "", "Cash (Rs)", (8, 4.2))
     ax.fill_between(band["date"], band["p10"], band["p90"], color=BLUE, alpha=0.2, label="80% range")
     ax.plot(band["date"], band["p50"], color=BLUE, label="Middle forecast")
     ax.plot(band["date"], band["actual"], color=ORANGE, label="What happened")
@@ -214,7 +214,7 @@ def main():
     if "cash" in args.only:
         eval_cash_fan(twins, data)
     if "reorder" in args.only:
-        eval_reorder(twins["2025-12-31"])
+        eval_reorder(twins[LATEST])
     if "pricing" in args.only:
         eval_pricing(twins, true)
     if "warnings" in args.only:

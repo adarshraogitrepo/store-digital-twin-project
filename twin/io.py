@@ -17,7 +17,12 @@ REQUIRED = {
     "stock": ["date", "product", "closing_stock", "expired_units"],
     "products": ["product", "category", "cost", "mrp", "ref_price", "shelf_life", "supplier"],
 }
-DATE_COLS = {"sales": ["date"], "purchases": ["order_date", "delivery_date", "paid_date"],
+# extra files: the customer, footfall and market pages need them, everything else works without
+OPTIONAL = {
+    "bills": ["bill_id", "date", "hour", "customer", "product", "qty", "unit_price"],
+    "peers": ["shop", "product", "category", "units_per_day", "price", "cost", "mrp"],
+}
+DATE_COLS = {"bills": ["date"], "peers": [], "sales": ["date"], "purchases": ["order_date", "delivery_date", "paid_date"],
              "expenses": ["date"], "stock": ["date"], "products": []}
 
 
@@ -29,6 +34,10 @@ def load_folder(folder):
         if not os.path.exists(path):
             raise ValueError(f"Missing file: {name}.csv")
         frames[name] = pd.read_csv(path)
+    for name in OPTIONAL:
+        path = os.path.join(folder, f"{name}.csv")
+        if os.path.exists(path):
+            frames[name] = pd.read_csv(path)
     return clean(frames)
 
 
@@ -39,8 +48,10 @@ def clean(frames):
     def note(file, fix, count):
         report.append(dict(file=file, fix=fix, rows=int(count)))
 
-    for name, cols in REQUIRED.items():
+    for name, cols in {**REQUIRED, **OPTIONAL}.items():
         if name not in frames:
+            if name in OPTIONAL:
+                continue
             raise ValueError(f"Missing file: {name}.csv")
         df = frames[name].copy()
         df.columns = [str(c).strip().lower() for c in df.columns]
@@ -55,7 +66,7 @@ def clean(frames):
         for c in DATE_COLS[name]:
             df[c] = pd.to_datetime(df[c], errors="coerce").dt.normalize()
         for c in ("qty", "unit_price", "unit_cost", "amount", "closing_stock", "expired_units",
-                  "cost", "mrp", "ref_price", "shelf_life"):
+                  "cost", "mrp", "ref_price", "shelf_life", "hour", "price", "units_per_day"):
             if c in df:
                 df[c] = pd.to_numeric(df[c], errors="coerce").astype(float)
 
@@ -74,10 +85,19 @@ def clean(frames):
 
     products = out["products"].drop_duplicates("product").reset_index(drop=True)
     out["products"] = products
-    for name in ("sales", "purchases", "stock"):
+    for name in ("sales", "purchases", "stock", "bills"):
+        if name not in out:
+            continue
         unknown = ~out[name]["product"].isin(products["product"])
         note(name, "product not in products.csv dropped", unknown.sum())
         out[name] = out[name][~unknown].reset_index(drop=True)
+
+    if "bills" in out:
+        b = out["bills"]
+        bad = ~b["hour"].between(0, 23)
+        note("bills", "impossible hour dropped", bad.sum())
+        out["bills"] = b[~bad].assign(hour=lambda x: x["hour"].astype(int),
+                                      customer=lambda x: x["customer"].fillna("").astype(str).str.strip())
 
     s = out["sales"].sort_values(["product", "date"], kind="stable").reset_index(drop=True)
     if s.empty:
@@ -104,7 +124,9 @@ def as_of(data, date):
     """The files as they looked at the end of `date`. Later rows are removed."""
     date = pd.Timestamp(date)
     d = dict(data)
-    for name in ("sales", "stock", "expenses"):
+    for name in ("sales", "stock", "expenses", "bills"):
+        if name not in data:
+            continue
         d[name] = data[name][data[name]["date"] <= date].reset_index(drop=True)
     p = data["purchases"][data["purchases"]["order_date"] <= date].copy()
     # an order that has not arrived yet: its delivery and payment dates are still unknown
