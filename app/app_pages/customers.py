@@ -6,6 +6,14 @@ from twin.explain import rupees
 key, twin = ui.current()
 ui.need(twin, "bills", "It holds one line per product on each bill, with the customer's name or number if known.")
 people, groups, pairs = ui.shoppers(key, twin)
+if people is None:
+    st.info("Customer groups need at least 20 named customers with 4 visits each. Your bills have fewer, so only products bought together are shown.",
+            icon=":material/groups:")
+    top = pairs.sort_values("lift", ascending=False).head(15)
+    ui.table(top[["if_buys", "also_buys", "bills", "confidence", "lift"]], dict(confidence="pct", lift="1"),
+             labels=dict(if_buys="Bills with", also_buys="Often also have", bills="Bills with both", confidence="How often", lift="Times chance"),
+             alt="Products bought together")
+    st.stop()
 lost = people[people["at_risk"]].sort_values("spend_per_month", ascending=False)
 with st.grid(4, min_column_width=180):
     st.metric("Named regulars", len(people), border=True)
@@ -33,8 +41,9 @@ if view == "Customer types":
         for g in groups.itertuples():
             with st.card(g.segment, icon=":material/person:", caption=f"{g.customers} customers"):
                 st.markdown(f"**{g.visits_per_month:.0f}** visits a month, **{rupees(g.spend_per_visit)}** each  \n"
-                            f"Worth **{rupees(g.spend_per_month)}** a month  \n"
-                            f"Buys {g.fresh_share:.0%} fresh, {g.home_share:.0%} home, {g.treat_share:.0%} treats")
+                            f"Worth **{rupees(g.spend_per_month)}** a month"
+                            + (f"  \nBuys {g.fresh_share:.0%} fresh, {g.home_share:.0%} home, {g.treat_share:.0%} treats"
+                               if g.fresh_share + g.home_share + g.treat_share > 0 else ""))
 elif view == "May have left":
     st.markdown("Compared with **their own habit**: 10 silent days is odd for a daily shopper but normal for a monthly one.")
     ui.table(lost[["customer", "segment", "usual_gap", "days_silent", "last", "spend_per_month"]].assign(last=lost["last"].dt.date),

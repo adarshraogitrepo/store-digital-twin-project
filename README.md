@@ -31,6 +31,22 @@ Python 3.11 or newer.
 
 The app follows your computer's light or dark setting. To choose yourself, open the ⋮ menu at the top right and pick System, Light or Dark.
 
+## Using your own data
+
+Open the **Data** page. It shows what each file should look like, with examples and templates to download. Only sales are needed: a date, a product, a quantity, and a price or total, for at least 120 days.
+
+Your files do not have to match our format. `twin/importer.py` works out what each file is and which column is which, and you can correct it before building. It copes with other column names, title lines, `;` or tab separators, day-first dates, "Rs 1,200", total rows, bill-by-bill lines, and tables with one column per product or per day. It uses rules and spelling similarity, not a trained model, so every guess can be explained.
+
+What is missing gets estimated, and the app lists every assumption. The estimates cost accuracy. On the demo shop at 20 Oct 2026 the risk of running out of cash comes out as:
+
+| Files given | Risk shown |
+|---|---|
+| All files | 33% |
+| Everything except stock counts | 45% |
+| Only sales and expenses | 92%, because the app does not know that suppliers give credit |
+
+So add purchases and expenses before trusting the cash warning. The app says this on the cash pages too.
+
 ```
 pip install -r requirements.txt
 python -m twin.data_gen        # make the synthetic shop (under a minute)
@@ -58,6 +74,7 @@ pytest                         # tests
 | `config.py` | Describes the pretend shop: products, suppliers, festival dates, rules |
 | `data_gen.py` | Invents two years of shop records. Because we invented them, we know the true answers and can mark our models |
 | `io.py` | Loads the CSV files, fixes common mistakes and reports what it fixed |
+| `importer.py` | Reads CSV files in other layouts, matches their columns, and fills gaps with stated assumptions |
 | `features.py` | Turns history into inputs for the forecast, using only what was known on that day |
 | `forecast.py` | Predicts sales as a low, middle and high number, and compares itself with simple rules |
 | `elasticity.py` | Works out how much sales drop when a price rises |
@@ -178,5 +195,8 @@ A Poisson regression predicts bills per hour. The Erlang C formula from queueing
 **20. How can you predict a product you have never sold?**
 We look at the neighbours who sell it, then scale their sales by how big our shop is and how strong we are in that category. To test this, we hid each of our own products in turn and predicted it.
 
-**21. What would you do next?**
+**21. How does the app read a CSV it has never seen?**
+It compares every heading with a list of common names ("Item Name", "Rate", "Bill Date"), allowing small spelling differences, and checks that the values fit: a date column must contain dates. It tries this for each kind of file and keeps the kind that explains the columns best. If a value like 25/12 appears, dates must be day first. The user sees the result and can change it.
+
+**22. What would you do next?**
 Test on a real shop's records, learn how customers switch between products, and include real competitor prices.

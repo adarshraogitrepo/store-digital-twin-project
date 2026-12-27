@@ -6,6 +6,7 @@ import ui
 from twin import pricing
 from twin.config import CRUNCH_THRESHOLD
 from twin.explain import rupees
+from twin.importer import OTHER
 
 key, twin = ui.current()
 _, s = ui.base_run(key, twin)
@@ -18,6 +19,8 @@ cash_mode = st.toggle("Cash-aware mode: price slow stock for cash and stop rebuy
                            "In our tests it lowers the risk only a little more than the normal recommendations (8.2% against 8.4%), "
                            "and it costs profit when a lot of stock is stuck. Treat it as a short-term step.")
 rec = pricing.recommend(twin, cash_mode, slow)
+rec = rec[rec["product"] != OTHER]                     # a mix of small products has no single price
+names = list(rec["product"])
 args = dict(price_change=tuple(zip(rec["product"], rec["change_pct"])), clearing=slow if cash_mode else (), pause_reorder=dead if cash_mode else ())
 w = ui.scenario_run(key, tuple(args.items()), twin)
 with st.grid(4, min_column_width=180):
@@ -39,7 +42,7 @@ if view == "All prices":
              dict(current="rs2", recommended="rs2", change_pct="pct", mrp="rs2"), labels=dict(change_pct="Change", mrp="MRP", limit="Limit reached"),
              height=600, alt="Recommended prices with reasons")
 elif view == "One product":
-    name = st.selectbox("Product", twin["names"], index=min(6, len(twin["names"]) - 1), width=320)
+    name = st.selectbox("Product", names, index=min(6, len(names) - 1), width=320)
     r = rec.set_index("product").loc[name]
     with st.card(name, icon=":material/sell:", caption=r["reason"]):
         # profit at every price: beyond the limits too, so it is clear what the limits cost
@@ -74,7 +77,7 @@ else:
     st.markdown("Thompson sampling: a simulated shop tries five prices inside the limits and moves toward the most profitable one. "
                 "Move the slider to watch it learn.")
     a, b = st.columns(2)
-    choices = [p for p in twin["names"] if not pricing.is_essential(p)]
+    choices = [p for p in names if not pricing.is_essential(p)] or names
     name = a.selectbox("Product to test", choices, index=min(1, len(choices) - 1))
     day = b.slider("Day", 5, 180, 180, step=5)
     bd = pricing.bandit_demo(twin, name, days=day)

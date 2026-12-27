@@ -21,9 +21,10 @@ After each finished module: update this file and make a git commit.
 | What to stock next (21), neighbours (25) | Ten made-up nearby shops |
 | App (31) | 11 pages in 5 groups, light and dark mode, animated charts, what-if stories. Checked in Chrome in both modes |
 | 3D shop (26, 27) | Follows light and dark, and plays one simulated future day by day |
+| Smart CSV upload | `twin/importer.py` and the Data page: format guide, templates, column matching the user can correct, listed assumptions |
 | Evaluation (36) | `reports/` |
-| Tests | 59 |
-| README and viva notes | 21 questions |
+| Tests | 80 |
+| README and viva notes | 22 questions |
 
 ## Changes from the brief
 
@@ -45,6 +46,8 @@ After each finished module: update this file and make a git commit.
 - Cash-aware pricing helps only a little (see README, "What did not work so well").
 - Small festival effects, such as sweets at Sankranti, are too weak to detect in two years of data, so the buying plan leaves them out.
 - The fading product (Shampoo bottle) has a poor forecast: error 1.52, though it sells less than 1 unit a day.
+- Without a purchases file the cash risk is only rough (92% instead of 33% on the demo shop). The app warns about it.
+- Uploads: CSV only, no Excel files. More than 40 products are cut to the top 40 plus "Other items".
 - The 3D page needs internet. The font does too, otherwise a standard font is used.
 - Customer and basket scores are near perfect because the synthetic patterns are clean.
 - The middle of the cash warnings is less exact: at 38% predicted, 56% happened (16 cases).

@@ -88,7 +88,8 @@ def segments(table):
     words = {"fresh_share": "Daily fresh buyers", "home_share": "Monthly stock-up families", "treat_share": "Snack and drink buyers"}
     names = {}
     for g in middle.index:                                   # name each group by what it buys unusually often
-        base = words[(middle.loc[g, list(words)] / overall[list(words)]).idxmax()]
+        stands_out = (middle.loc[g, list(words)] / overall[list(words)].where(overall[list(words)] > 0)).fillna(0)
+        base = words[stands_out.idxmax()] if stands_out.max() > 0 else "Customer group"      # unknown product categories
         same = sum(v.startswith(base) for v in names.values())
         names[g] = base if not same else f"{base} {same + 1}"
     t["segment"] = t["group"].map(names)

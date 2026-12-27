@@ -105,7 +105,8 @@ CASH_MODE_MARGIN = 0.01      # looser floor for slow stock when a cash crunch is
 CLEAR_DAYS = 30              # clearance prices are temporary: this many days
 MAX_STEP = 0.10              # largest single price change
 LOOSE_CAP = 1.30             # loose items have no MRP: cap at 1.3 x reference price
-ESSENTIALS = ("milk", "atta", "rice", "dal", "oil", "sugar")   # price is never raised
+ESSENTIALS = ("milk", "atta", "rice", "dal", "oil", "sugar",
+              "doodh", "aata", "chawal", "daal", "dhal", "cheeni")   # price is never raised
 CRUNCH_THRESHOLD = 0.30      # crunch probability that switches on cash-aware pricing
 
 ORDER_COST = 25.0            # rupees of time and transport per product ordered (reorder search)

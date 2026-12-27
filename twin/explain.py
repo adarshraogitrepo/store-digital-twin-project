@@ -131,5 +131,6 @@ def alerts(twin, summary, waste, report, suppliers):
         out.append((0.4, "Waste", f"About {rupees(waste['value'].sum())} of fresh stock may expire this week, mostly {w['product']}."))
     if len(suppliers):
         worst = suppliers["reliability"].idxmin()
-        out.append((0.2, "Supplier", f"Supplier {worst} is late on {suppliers['late_share'][worst]:.0%} of orders. Order from them earlier."))
+        if suppliers["late_share"][worst] >= 0.1:
+            out.append((0.2, "Supplier", f"Supplier {worst} is late on {suppliers['late_share'][worst]:.0%} of orders. Order from them earlier."))
     return [(kind, text) for _, kind, text in sorted(out, key=lambda x: -x[0])]

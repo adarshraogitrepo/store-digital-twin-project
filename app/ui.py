@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 from twin import customers, footfall, market, montecarlo, pricing, reorder        # noqa: E402
 from twin.build import DATA, DEMO_DATES, DIWALI, REPORTS, load_or_build           # noqa: E402
 from twin.config import FESTIVALS                                                 # noqa: E402
+from twin.importer import OTHER                                                   # noqa: E402
 from twin.simulator import Scenario, simulate                                     # noqa: E402
 
 GOOD, WARN, BAD, IDLE = "#0ca30c", "#e09a00", "#d8433f", "#8a8a86"        # readable on light and dark
@@ -64,9 +65,12 @@ def better_rule(key, _twin):
 @st.cache_data(show_spinner="Reading the bills...", max_entries=3)
 def shoppers(key, _twin):
     bills = _twin["data"]["bills"]
-    people, groups, _ = customers.segments(customers.customer_table(bills, _twin["products"]))
-    pairs = customers.basket_pairs(bills, people.set_index("customer")["segment"])
-    return customers.at_risk(people), groups, pairs
+    table = customers.customer_table(bills, _twin["products"])
+    known = bills[bills["product"] != OTHER]
+    if len(table) < 20:                                     # too few named regulars to group
+        return None, None, customers.basket_pairs(known)
+    people, groups, _ = customers.segments(table)
+    return customers.at_risk(people), groups, customers.basket_pairs(known, people.set_index("customer")["segment"])
 
 
 @st.cache_resource(show_spinner="Learning the busy hours...", max_entries=3)

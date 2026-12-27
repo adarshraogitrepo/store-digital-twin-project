@@ -43,4 +43,10 @@ with st.sidebar:
     st.caption("Demo data is synthetic. A planning tool, not financial or legal advice. Festival dates are approximate.")
 
 st.title(chosen.title, icon=chosen.icon)
+if st.session_state["when"] == "own" and st.session_state.get("own_notes") and chosen.title != "Data":
+    st.caption(":material/info: Some of your data was missing, so parts of this are estimates. The Data page lists what was assumed.")
+    lost = st.session_state.get("own_lost", [])
+    if lost and chosen.title in ("Overview", "Cash and what-if", "Prices and markdowns"):
+        st.warning(f"The cash risk is only a rough guess, because you gave no {' or '.join(lost)} file. It can be far too high or too low.",
+                   icon=":material/warning:")
 chosen.run()

@@ -9,6 +9,7 @@ Inside those limits the optimiser picks the price with the highest expected prof
 All results are simulated estimates, not promises.
 """
 import math
+import re
 
 import numpy as np
 import pandas as pd
@@ -20,7 +21,7 @@ EPS = 1e-9
 
 
 def is_essential(name):
-    words = name.lower().split()
+    words = re.findall(r"[a-z]+", name.lower())
     return any(e in words for e in ESSENTIALS)
 
 
