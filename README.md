@@ -27,9 +27,67 @@ flowchart LR
 
 ## How to run
 
-Python 3.11 or newer.
+You need [Python](https://www.python.org/downloads/) 3.11 or newer (on Windows, tick "Add python.exe to PATH" when installing), [Git](https://git-scm.com/downloads), and internet for the first setup.
+
+**First time only**
+
+1. Open a terminal (on Windows: PowerShell) and get the project:
+
+   ```
+   git clone https://github.com/adarshraogitrepo/store-digital-twin-project.git
+   cd store-digital-twin-project
+   ```
+
+2. Make a private Python environment, so nothing else on the computer changes:
+
+   Windows
+   ```
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
+   ```
+   Mac or Linux
+   ```
+   python3 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   ```
+
+**Every time**
+
+3. Start the app:
+
+   Windows
+   ```
+   .venv\Scripts\python -m streamlit run app/app.py
+   ```
+   Mac or Linux
+   ```
+   .venv/bin/python -m streamlit run app/app.py
+   ```
+
+4. Your browser opens by itself. If not, go to http://localhost:8501. The very first start takes about a minute, because it makes the demo data and trains the models. After that it is quick.
+
+5. To stop, press Ctrl+C in the terminal.
 
 The app follows your computer's light or dark setting. To choose yourself, open the ⋮ menu at the top right and pick System, Light or Dark.
+
+**If something goes wrong**
+
+| Problem | Fix |
+|---|---|
+| `python` is not recognised | Install Python again with "Add python.exe to PATH" ticked, then open a new terminal |
+| `No such file or directory: requirements.txt`, or `File does not exist: app/app.py` | You are in the wrong folder. `cd` into the project folder first |
+| `Port 8501 is not available` | The app is already running in another terminal. Close that one, or add `--server.port 8502` |
+| The 3D shop stays empty | It needs internet. The table below it shows the same information |
+| Numbers look wrong after changing the code | Delete the `models` folder and start again. The models are trained afresh |
+
+**Optional commands** (on Mac or Linux, write `.venv/bin/python`)
+
+```
+.venv\Scripts\python -m pytest             # all tests, about 2 minutes
+.venv\Scripts\python -m twin.data_gen      # make the demo data again
+.venv\Scripts\python -m twin.build         # train the two demo shops again
+.venv\Scripts\python -m twin.evaluate      # all checks, writes reports/, about 8 minutes (--quick is shorter)
+```
 
 ## Using your own data
 
@@ -48,16 +106,6 @@ What is missing gets estimated, and the app lists every assumption. The estimate
 | Only sales and expenses | 92%, because the app does not know that suppliers give credit |
 
 So add purchases and expenses before trusting the cash warning. The app says this on the cash pages too.
-
-```
-pip install -r requirements.txt
-python -m twin.data_gen        # make the synthetic shop (under a minute)
-python -m twin.evaluate        # all checks, writes reports/ (about 8 minutes)
-streamlit run app/app.py       # open the app
-pytest                         # tests
-```
-
-`python -m twin.evaluate --quick` is shorter. `python -m twin.build` only trains and saves the two demo twins. The 3D page needs internet, because it loads three.js from a CDN.
 
 ## A five-minute demo
 
