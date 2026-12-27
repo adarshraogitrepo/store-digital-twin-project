@@ -1,0 +1,11 @@
+{
+  "note": "Illustrative layout only. Edit freely: each shelf has a name and a list of products.",
+  "shelves": [
+    {"name": "Staples", "products": ["Rice 5kg", "Atta 5kg", "Toor dal 1kg", "Sugar 1kg", "Sunflower oil 1L"]},
+    {"name": "Snacks", "products": ["Biscuits", "Chips", "Instant noodles", "Chocolate bar"]},
+    {"name": "Care", "products": ["Soap", "Toothpaste", "Shampoo bottle"]},
+    {"name": "Drinks", "products": ["Cold drink 750ml", "Fruit juice 1L", "Tea powder 250g"]},
+    {"name": "Fresh", "products": ["Milk 500ml", "Curd 400g", "Paneer 200g", "Bread", "Eggs tray"]},
+    {"name": "Produce and festive", "products": ["Tomato kg", "Onion kg", "Potato kg", "Sweets box 250g", "Dry fruits pack"]}
+  ]
+}
