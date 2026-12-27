@@ -1,0 +1,47 @@
+# Progress
+
+If you are restarting: read CONTEXT.md (local only, not in the public repo), then this file, then continue from **Next**.
+After each finished module: update this file and make a git commit.
+
+## Done
+
+| Module | Notes |
+|---|---|
+| Data generator (37) | Tuned: 17% margin, 3.5% product-days with a stock-out, cash dips near Diwali 2025 |
+| Loader and cleaning (1) | Cleaning report, `as_of` hides the future |
+| Forecast (2), festival plan (18), waste (12) | WAPE 0.235 against 0.250 for the best simple rule, coverage 78% |
+| Elasticity (9) | Error: naive 0.60, controls 0.33, pooled 0.25 |
+| Simulator (3), Monte Carlo (4), what-if (5) | Real cash inside the 80% range on 87% of days |
+| Suppliers (6), reorder search (7), dead stock (20) | Search may not hold more stock value than the shopkeeper |
+| Pricing (8), markdown (11), cash-aware (13), bandit (10) | 0 broken limits |
+| Explanations (32) | Templates |
+| App (31) and 3D shop (26, 27) | 8 pages, checked in Chrome, upload tested |
+| Evaluation (36) | `reports/` |
+| Tests | 34 |
+| README and viva notes | 16 questions |
+
+## Changes from the brief
+
+- Added owner withdrawals, a Diwali bonus and early festival buying. Without them the shop was too profitable to ever run short of cash.
+- Added early 2026 festival dates, and a "Pretend today is" choice so the Diwali warning can be shown.
+- The model also trains on some horizons up to 90 days, because the twin needs 90 days. The backtest reports 14 days.
+- Reordering is limited by the money held in stock. The first version raised profit but caused cash crunches.
+- Clearance prices in cash-aware mode last 30 days.
+- Added `twin/build.py`, which gathers everything for one date.
+
+## Next
+
+- Practise the demo and the viva answers in README.md.
+- Optional, only if time is left: basket analysis (15), customer segments (16), hourly footfall (17), what to stock next (21), peer benchmarking (25). These need data the generator does not make yet.
+
+## Known problems
+
+- Cash-aware pricing helps only a little (see README, "What did not work so well").
+- Small festival effects, such as sweets at Sankranti, are too weak to detect in two years of data, so the buying plan leaves them out.
+- The fading product (Shampoo bottle) has a poor forecast: error 2.07, though only about 1 unit is sold a day or less.
+- The 3D page needs internet.
+- Uploaded shops use the festival dates in `config.py`.
+
+## Setup on this computer
+
+Python environment: `venvs/shop_twin` in the user's home folder, kept outside OneDrive so it is not synced.
