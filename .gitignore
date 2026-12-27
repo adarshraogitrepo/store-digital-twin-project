@@ -1,0 +1,9 @@
+data/*.csv
+data/*.json
+models/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# personal project brief: stays on this computer because the repo is public
+CONTEXT.md
