@@ -1,0 +1,583 @@
+date,product,qty,unit_price
+2026-10-28,Butter croissant,18,40.0
+2026-10-28,Brown bread,12,45.0
+2026-10-28,Veg puff,45,16.5
+2026-10-28,Egg puff,32,22.0
+2026-10-28,Chocolate cake slice,18,65.0
+2026-10-28,Butter cookies 200g,15,90.0
+2026-10-28,Rusk packet,10,38.5
+2026-10-28,Cold coffee,15,45.0
+2026-10-28,Masala chai,53,12.0
+2026-10-28,Birthday cake 500g,2,380.0
+2026-10-29,Butter croissant,26,40.0
+2026-10-29,Brown bread,15,41.5
+2026-10-29,Veg puff,44,18.0
+2026-10-29,Egg puff,35,22.0
+2026-10-29,Chocolate cake slice,12,65.0
+2026-10-29,Butter cookies 200g,5,90.0
+2026-10-29,Rusk packet,5,42.0
+2026-10-29,Cold coffee,17,45.0
+2026-10-29,Masala chai,59,12.0
+2026-10-29,Birthday cake 500g,3,349.5
+2026-10-30,Butter croissant,17,40.0
+2026-10-30,Brown bread,9,45.0
+2026-10-30,Veg puff,54,18.0
+2026-10-30,Egg puff,31,22.0
+2026-10-30,Chocolate cake slice,13,65.0
+2026-10-30,Butter cookies 200g,9,90.0
+2026-10-30,Rusk packet,10,42.0
+2026-10-30,Cold coffee,13,45.0
+2026-10-30,Masala chai,68,12.0
+2026-10-31,Butter croissant,18,40.0
+2026-10-31,Brown bread,13,45.0
+2026-10-31,Veg puff,35,18.0
+2026-10-31,Egg puff,29,22.0
+2026-10-31,Chocolate cake slice,11,65.0
+2026-10-31,Butter cookies 200g,11,90.0
+2026-10-31,Rusk packet,6,42.0
+2026-10-31,Cold coffee,18,45.0
+2026-10-31,Masala chai,85,12.0
+2026-11-01,Butter croissant,36,40.0
+2026-11-01,Brown bread,16,45.0
+2026-11-01,Veg puff,61,18.0
+2026-11-01,Egg puff,41,22.0
+2026-11-01,Chocolate cake slice,23,60.0
+2026-11-01,Butter cookies 200g,12,90.0
+2026-11-01,Rusk packet,11,42.0
+2026-11-01,Cold coffee,18,45.0
+2026-11-01,Masala chai,82,12.0
+2026-11-01,Birthday cake 500g,5,349.5
+2026-11-02,Butter croissant,13,40.0
+2026-11-02,Brown bread,16,45.0
+2026-11-02,Veg puff,54,18.0
+2026-11-02,Egg puff,25,22.0
+2026-11-02,Chocolate cake slice,17,60.0
+2026-11-02,Butter cookies 200g,5,90.0
+2026-11-02,Rusk packet,6,42.0
+2026-11-02,Cold coffee,12,45.0
+2026-11-02,Masala chai,63,12.0
+2026-11-02,Birthday cake 500g,4,349.5
+2026-11-03,Butter croissant,14,40.0
+2026-11-03,Brown bread,13,45.0
+2026-11-03,Veg puff,44,16.5
+2026-11-03,Egg puff,35,22.0
+2026-11-03,Chocolate cake slice,19,65.0
+2026-11-03,Butter cookies 200g,9,90.0
+2026-11-03,Rusk packet,14,42.0
+2026-11-03,Cold coffee,14,41.5
+2026-11-03,Masala chai,67,12.0
+2026-11-03,Birthday cake 500g,5,380.0
+2026-11-04,Butter croissant,18,40.0
+2026-11-04,Brown bread,13,45.0
+2026-11-04,Veg puff,27,18.0
+2026-11-04,Egg puff,28,22.0
+2026-11-04,Chocolate cake slice,19,65.0
+2026-11-04,Butter cookies 200g,3,83.0
+2026-11-04,Rusk packet,5,42.0
+2026-11-04,Cold coffee,8,45.0
+2026-11-04,Masala chai,54,12.0
+2026-11-04,Birthday cake 500g,2,380.0
+2026-11-05,Butter croissant,16,40.0
+2026-11-05,Brown bread,24,45.0
+2026-11-05,Veg puff,43,18.0
+2026-11-05,Egg puff,22,22.0
+2026-11-05,Chocolate cake slice,11,65.0
+2026-11-05,Butter cookies 200g,19,90.0
+2026-11-05,Rusk packet,9,38.5
+2026-11-05,Cold coffee,10,45.0
+2026-11-05,Masala chai,50,11.0
+2026-11-06,Butter croissant,27,37.0
+2026-11-06,Brown bread,15,45.0
+2026-11-06,Veg puff,37,18.0
+2026-11-06,Egg puff,41,22.0
+2026-11-06,Chocolate cake slice,6,65.0
+2026-11-06,Butter cookies 200g,9,90.0
+2026-11-06,Rusk packet,8,42.0
+2026-11-06,Cold coffee,19,45.0
+2026-11-06,Masala chai,65,12.0
+2026-11-06,Birthday cake 500g,4,349.5
+2026-11-07,Butter croissant,17,40.0
+2026-11-07,Brown bread,15,45.0
+2026-11-07,Veg puff,45,16.5
+2026-11-07,Egg puff,33,22.0
+2026-11-07,Chocolate cake slice,8,65.0
+2026-11-07,Butter cookies 200g,14,90.0
+2026-11-07,Rusk packet,14,42.0
+2026-11-07,Cold coffee,15,45.0
+2026-11-07,Masala chai,72,11.0
+2026-11-07,Birthday cake 500g,7,380.0
+2026-11-08,Butter croissant,17,40.0
+2026-11-08,Brown bread,14,45.0
+2026-11-08,Veg puff,44,18.0
+2026-11-08,Egg puff,30,22.0
+2026-11-08,Chocolate cake slice,10,65.0
+2026-11-08,Butter cookies 200g,8,90.0
+2026-11-08,Rusk packet,11,42.0
+2026-11-08,Cold coffee,21,45.0
+2026-11-08,Masala chai,84,12.0
+2026-11-08,Birthday cake 500g,5,380.0
+2026-11-09,Butter croissant,12,40.0
+2026-11-09,Brown bread,19,45.0
+2026-11-09,Veg puff,54,18.0
+2026-11-09,Egg puff,29,22.0
+2026-11-09,Chocolate cake slice,16,65.0
+2026-11-09,Butter cookies 200g,9,90.0
+2026-11-09,Rusk packet,11,42.0
+2026-11-09,Cold coffee,9,45.0
+2026-11-09,Masala chai,81,12.0
+2026-11-09,Birthday cake 500g,5,380.0
+2026-11-10,Butter croissant,18,40.0
+2026-11-10,Brown bread,15,45.0
+2026-11-10,Veg puff,45,18.0
+2026-11-10,Egg puff,35,22.0
+2026-11-10,Butter cookies 200g,8,90.0
+2026-11-10,Rusk packet,7,38.5
+2026-11-10,Masala chai,47,12.0
+2026-11-10,Birthday cake 500g,1,380.0
+2026-11-11,Butter croissant,17,40.0
+2026-11-11,Brown bread,18,45.0
+2026-11-11,Veg puff,52,18.0
+2026-11-11,Egg puff,29,22.0
+2026-11-11,Chocolate cake slice,6,65.0
+2026-11-11,Butter cookies 200g,6,83.0
+2026-11-11,Rusk packet,7,42.0
+2026-11-11,Cold coffee,21,45.0
+2026-11-11,Masala chai,49,12.0
+2026-11-11,Birthday cake 500g,2,380.0
+2026-11-12,Butter croissant,18,40.0
+2026-11-12,Brown bread,8,45.0
+2026-11-12,Veg puff,44,16.5
+2026-11-12,Egg puff,28,22.0
+2026-11-12,Chocolate cake slice,10,65.0
+2026-11-12,Butter cookies 200g,5,90.0
+2026-11-12,Rusk packet,18,42.0
+2026-11-12,Cold coffee,13,45.0
+2026-11-12,Masala chai,73,12.0
+2026-11-12,Birthday cake 500g,2,380.0
+2026-11-13,Butter croissant,15,40.0
+2026-11-13,Brown bread,15,45.0
+2026-11-13,Veg puff,23,16.5
+2026-11-13,Egg puff,32,20.0
+2026-11-13,Chocolate cake slice,17,65.0
+2026-11-13,Butter cookies 200g,12,90.0
+2026-11-13,Rusk packet,7,42.0
+2026-11-13,Cold coffee,24,45.0
+2026-11-13,Masala chai,54,11.0
+2026-11-13,Birthday cake 500g,1,380.0
+2026-11-14,Butter croissant,22,37.0
+2026-11-14,Brown bread,19,45.0
+2026-11-14,Veg puff,46,16.5
+2026-11-14,Egg puff,33,22.0
+2026-11-14,Chocolate cake slice,11,65.0
+2026-11-14,Butter cookies 200g,6,90.0
+2026-11-14,Rusk packet,5,38.5
+2026-11-14,Cold coffee,17,45.0
+2026-11-14,Masala chai,85,12.0
+2026-11-14,Birthday cake 500g,4,380.0
+2026-11-15,Butter croissant,17,37.0
+2026-11-15,Brown bread,22,45.0
+2026-11-15,Veg puff,43,18.0
+2026-11-15,Egg puff,37,22.0
+2026-11-15,Chocolate cake slice,10,65.0
+2026-11-15,Butter cookies 200g,15,90.0
+2026-11-15,Rusk packet,12,42.0
+2026-11-15,Cold coffee,16,45.0
+2026-11-15,Masala chai,75,12.0
+2026-11-15,Birthday cake 500g,5,380.0
+2026-11-16,Butter croissant,12,40.0
+2026-11-16,Brown bread,15,45.0
+2026-11-16,Veg puff,40,18.0
+2026-11-16,Egg puff,37,22.0
+2026-11-16,Chocolate cake slice,11,65.0
+2026-11-16,Butter cookies 200g,11,90.0
+2026-11-16,Rusk packet,12,42.0
+2026-11-16,Cold coffee,13,41.5
+2026-11-16,Masala chai,53,12.0
+2026-11-16,Birthday cake 500g,1,380.0
+2026-11-17,Butter croissant,21,40.0
+2026-11-17,Brown bread,14,45.0
+2026-11-17,Veg puff,43,18.0
+2026-11-17,Egg puff,19,22.0
+2026-11-17,Chocolate cake slice,13,65.0
+2026-11-17,Butter cookies 200g,8,90.0
+2026-11-17,Rusk packet,8,38.5
+2026-11-17,Cold coffee,23,45.0
+2026-11-17,Masala chai,61,12.0
+2026-11-17,Birthday cake 500g,3,380.0
+2026-11-18,Butter croissant,25,40.0
+2026-11-18,Brown bread,7,45.0
+2026-11-18,Veg puff,46,18.0
+2026-11-18,Egg puff,32,22.0
+2026-11-18,Chocolate cake slice,7,65.0
+2026-11-18,Butter cookies 200g,6,90.0
+2026-11-18,Rusk packet,14,42.0
+2026-11-18,Cold coffee,10,41.5
+2026-11-18,Masala chai,44,12.0
+2026-11-18,Birthday cake 500g,3,380.0
+2026-11-19,Butter croissant,18,40.0
+2026-11-19,Brown bread,19,45.0
+2026-11-19,Veg puff,40,18.0
+2026-11-19,Egg puff,28,22.0
+2026-11-19,Chocolate cake slice,14,65.0
+2026-11-19,Butter cookies 200g,11,90.0
+2026-11-19,Rusk packet,6,42.0
+2026-11-19,Cold coffee,15,45.0
+2026-11-19,Masala chai,79,12.0
+2026-11-20,Butter croissant,28,37.0
+2026-11-20,Brown bread,17,45.0
+2026-11-20,Veg puff,44,18.0
+2026-11-20,Egg puff,34,22.0
+2026-11-20,Chocolate cake slice,10,65.0
+2026-11-20,Butter cookies 200g,7,90.0
+2026-11-20,Rusk packet,8,42.0
+2026-11-20,Cold coffee,19,41.5
+2026-11-20,Masala chai,62,12.0
+2026-11-20,Birthday cake 500g,6,349.5
+2026-11-21,Butter croissant,19,40.0
+2026-11-21,Brown bread,16,45.0
+2026-11-21,Veg puff,57,18.0
+2026-11-21,Egg puff,24,20.0
+2026-11-21,Chocolate cake slice,18,60.0
+2026-11-21,Butter cookies 200g,9,90.0
+2026-11-21,Rusk packet,12,42.0
+2026-11-21,Cold coffee,19,45.0
+2026-11-21,Masala chai,73,11.0
+2026-11-21,Birthday cake 500g,4,380.0
+2026-11-22,Butter croissant,23,37.0
+2026-11-22,Brown bread,15,45.0
+2026-11-22,Veg puff,43,18.0
+2026-11-22,Egg puff,31,22.0
+2026-11-22,Chocolate cake slice,16,60.0
+2026-11-22,Butter cookies 200g,10,90.0
+2026-11-22,Rusk packet,10,42.0
+2026-11-22,Cold coffee,23,45.0
+2026-11-22,Masala chai,92,11.0
+2026-11-23,Butter croissant,18,40.0
+2026-11-23,Brown bread,8,45.0
+2026-11-23,Veg puff,40,18.0
+2026-11-23,Egg puff,25,22.0
+2026-11-23,Chocolate cake slice,14,65.0
+2026-11-23,Butter cookies 200g,6,90.0
+2026-11-23,Rusk packet,5,42.0
+2026-11-23,Cold coffee,9,45.0
+2026-11-23,Masala chai,41,12.0
+2026-11-24,Butter croissant,14,40.0
+2026-11-24,Brown bread,14,45.0
+2026-11-24,Veg puff,32,18.0
+2026-11-24,Egg puff,39,22.0
+2026-11-24,Chocolate cake slice,6,60.0
+2026-11-24,Butter cookies 200g,5,90.0
+2026-11-24,Rusk packet,8,42.0
+2026-11-24,Cold coffee,11,45.0
+2026-11-24,Masala chai,50,12.0
+2026-11-25,Butter croissant,13,40.0
+2026-11-25,Brown bread,13,45.0
+2026-11-25,Veg puff,35,18.0
+2026-11-25,Egg puff,34,22.0
+2026-11-25,Chocolate cake slice,15,65.0
+2026-11-25,Butter cookies 200g,10,90.0
+2026-11-25,Rusk packet,10,38.5
+2026-11-25,Cold coffee,17,45.0
+2026-11-25,Masala chai,54,12.0
+2026-11-25,Birthday cake 500g,3,380.0
+2026-11-26,Butter croissant,21,40.0
+2026-11-26,Brown bread,23,41.5
+2026-11-26,Veg puff,36,18.0
+2026-11-26,Egg puff,37,22.0
+2026-11-26,Chocolate cake slice,10,65.0
+2026-11-26,Butter cookies 200g,6,83.0
+2026-11-26,Rusk packet,20,42.0
+2026-11-26,Cold coffee,18,45.0
+2026-11-26,Masala chai,34,12.0
+2026-11-26,Birthday cake 500g,5,380.0
+2026-11-27,Butter croissant,21,40.0
+2026-11-27,Brown bread,21,45.0
+2026-11-27,Veg puff,49,18.0
+2026-11-27,Egg puff,27,22.0
+2026-11-27,Chocolate cake slice,17,65.0
+2026-11-27,Butter cookies 200g,12,83.0
+2026-11-27,Rusk packet,7,42.0
+2026-11-27,Cold coffee,17,45.0
+2026-11-27,Masala chai,81,12.0
+2026-11-28,Butter croissant,20,40.0
+2026-11-28,Brown bread,21,45.0
+2026-11-28,Veg puff,47,18.0
+2026-11-28,Egg puff,47,20.0
+2026-11-28,Chocolate cake slice,19,65.0
+2026-11-28,Butter cookies 200g,5,90.0
+2026-11-28,Rusk packet,10,42.0
+2026-11-28,Cold coffee,10,45.0
+2026-11-28,Masala chai,61,12.0
+2026-11-28,Birthday cake 500g,5,380.0
+2026-11-29,Butter croissant,23,40.0
+2026-11-29,Veg puff,32,18.0
+2026-11-29,Egg puff,25,22.0
+2026-11-29,Butter cookies 200g,3,90.0
+2026-11-29,Rusk packet,3,42.0
+2026-11-29,Cold coffee,25,45.0
+2026-11-29,Masala chai,68,12.0
+2026-11-29,Birthday cake 500g,3,380.0
+2026-11-30,Butter croissant,22,40.0
+2026-11-30,Brown bread,12,45.0
+2026-11-30,Veg puff,54,18.0
+2026-11-30,Egg puff,24,22.0
+2026-11-30,Butter cookies 200g,9,90.0
+2026-11-30,Rusk packet,5,42.0
+2026-11-30,Cold coffee,20,45.0
+2026-11-30,Masala chai,81,12.0
+2026-11-30,Birthday cake 500g,5,380.0
+2026-12-01,Butter croissant,16,40.0
+2026-12-01,Brown bread,13,45.0
+2026-12-01,Veg puff,42,18.0
+2026-12-01,Egg puff,41,22.0
+2026-12-01,Chocolate cake slice,14,65.0
+2026-12-01,Butter cookies 200g,7,90.0
+2026-12-01,Rusk packet,13,42.0
+2026-12-01,Cold coffee,13,45.0
+2026-12-01,Masala chai,49,12.0
+2026-12-01,Birthday cake 500g,1,380.0
+2026-12-02,Butter croissant,18,40.0
+2026-12-02,Brown bread,18,45.0
+2026-12-02,Veg puff,39,18.0
+2026-12-02,Egg puff,25,22.0
+2026-12-02,Chocolate cake slice,13,65.0
+2026-12-02,Butter cookies 200g,6,90.0
+2026-12-02,Rusk packet,6,42.0
+2026-12-02,Cold coffee,10,45.0
+2026-12-02,Masala chai,55,12.0
+2026-12-02,Birthday cake 500g,2,380.0
+2026-12-03,Butter croissant,16,40.0
+2026-12-03,Brown bread,16,45.0
+2026-12-03,Veg puff,44,18.0
+2026-12-03,Egg puff,33,22.0
+2026-12-03,Chocolate cake slice,9,65.0
+2026-12-03,Butter cookies 200g,6,90.0
+2026-12-03,Rusk packet,10,42.0
+2026-12-03,Cold coffee,10,45.0
+2026-12-03,Masala chai,65,12.0
+2026-12-03,Birthday cake 500g,3,380.0
+2026-12-04,Butter croissant,32,40.0
+2026-12-04,Brown bread,8,45.0
+2026-12-04,Veg puff,40,18.0
+2026-12-04,Egg puff,38,20.0
+2026-12-04,Chocolate cake slice,9,65.0
+2026-12-04,Butter cookies 200g,9,83.0
+2026-12-04,Rusk packet,7,42.0
+2026-12-04,Cold coffee,7,45.0
+2026-12-04,Masala chai,77,12.0
+2026-12-04,Birthday cake 500g,4,380.0
+2026-12-05,Butter croissant,28,40.0
+2026-12-05,Brown bread,14,45.0
+2026-12-05,Veg puff,61,18.0
+2026-12-05,Egg puff,46,22.0
+2026-12-05,Chocolate cake slice,11,65.0
+2026-12-05,Butter cookies 200g,13,90.0
+2026-12-05,Rusk packet,11,42.0
+2026-12-05,Cold coffee,16,41.5
+2026-12-05,Masala chai,70,12.0
+2026-12-05,Birthday cake 500g,3,349.5
+2026-12-06,Butter croissant,22,40.0
+2026-12-06,Brown bread,17,45.0
+2026-12-06,Veg puff,32,18.0
+2026-12-06,Egg puff,36,22.0
+2026-12-06,Chocolate cake slice,16,65.0
+2026-12-06,Butter cookies 200g,8,90.0
+2026-12-06,Rusk packet,7,42.0
+2026-12-06,Cold coffee,19,41.5
+2026-12-06,Masala chai,92,12.0
+2026-12-06,Birthday cake 500g,1,380.0
+2026-12-07,Butter croissant,21,40.0
+2026-12-07,Brown bread,3,41.5
+2026-12-07,Veg puff,49,18.0
+2026-12-07,Egg puff,41,22.0
+2026-12-07,Chocolate cake slice,14,65.0
+2026-12-07,Butter cookies 200g,11,90.0
+2026-12-07,Rusk packet,7,38.5
+2026-12-07,Cold coffee,13,45.0
+2026-12-07,Masala chai,70,12.0
+2026-12-07,Birthday cake 500g,4,380.0
+2026-12-08,Butter croissant,21,40.0
+2026-12-08,Brown bread,11,45.0
+2026-12-08,Veg puff,32,18.0
+2026-12-08,Egg puff,37,22.0
+2026-12-08,Chocolate cake slice,7,65.0
+2026-12-08,Butter cookies 200g,5,90.0
+2026-12-08,Rusk packet,6,42.0
+2026-12-08,Cold coffee,16,45.0
+2026-12-08,Masala chai,62,12.0
+2026-12-08,Birthday cake 500g,4,380.0
+2026-12-09,Butter croissant,13,40.0
+2026-12-09,Brown bread,13,45.0
+2026-12-09,Veg puff,35,18.0
+2026-12-09,Egg puff,27,22.0
+2026-12-09,Chocolate cake slice,13,65.0
+2026-12-09,Butter cookies 200g,5,83.0
+2026-12-09,Rusk packet,8,42.0
+2026-12-09,Cold coffee,12,45.0
+2026-12-09,Masala chai,64,12.0
+2026-12-09,Birthday cake 500g,2,380.0
+2026-12-10,Butter croissant,12,40.0
+2026-12-10,Brown bread,8,45.0
+2026-12-10,Veg puff,54,18.0
+2026-12-10,Egg puff,35,22.0
+2026-12-10,Chocolate cake slice,15,65.0
+2026-12-10,Butter cookies 200g,10,90.0
+2026-12-10,Rusk packet,14,38.5
+2026-12-10,Cold coffee,18,41.5
+2026-12-10,Masala chai,55,12.0
+2026-12-10,Birthday cake 500g,2,380.0
+2026-12-11,Butter croissant,14,40.0
+2026-12-11,Brown bread,23,45.0
+2026-12-11,Veg puff,51,18.0
+2026-12-11,Egg puff,27,22.0
+2026-12-11,Chocolate cake slice,9,65.0
+2026-12-11,Butter cookies 200g,11,90.0
+2026-12-11,Rusk packet,8,42.0
+2026-12-11,Cold coffee,11,45.0
+2026-12-11,Masala chai,41,12.0
+2026-12-11,Birthday cake 500g,3,380.0
+2026-12-12,Butter croissant,17,40.0
+2026-12-12,Brown bread,30,45.0
+2026-12-12,Veg puff,52,18.0
+2026-12-12,Egg puff,40,22.0
+2026-12-12,Chocolate cake slice,13,65.0
+2026-12-12,Butter cookies 200g,11,90.0
+2026-12-12,Rusk packet,10,42.0
+2026-12-12,Cold coffee,22,45.0
+2026-12-12,Masala chai,68,12.0
+2026-12-12,Birthday cake 500g,4,349.5
+2026-12-13,Butter croissant,31,40.0
+2026-12-13,Brown bread,10,45.0
+2026-12-13,Veg puff,44,18.0
+2026-12-13,Egg puff,49,22.0
+2026-12-13,Chocolate cake slice,15,60.0
+2026-12-13,Butter cookies 200g,5,90.0
+2026-12-13,Rusk packet,7,42.0
+2026-12-13,Cold coffee,23,45.0
+2026-12-13,Masala chai,88,12.0
+2026-12-13,Birthday cake 500g,4,380.0
+2026-12-14,Butter croissant,19,37.0
+2026-12-14,Brown bread,17,45.0
+2026-12-14,Veg puff,37,18.0
+2026-12-14,Egg puff,23,22.0
+2026-12-14,Chocolate cake slice,8,65.0
+2026-12-14,Butter cookies 200g,5,90.0
+2026-12-14,Rusk packet,12,42.0
+2026-12-14,Cold coffee,19,45.0
+2026-12-14,Masala chai,61,12.0
+2026-12-14,Birthday cake 500g,1,380.0
+2026-12-15,Butter croissant,21,40.0
+2026-12-15,Brown bread,12,45.0
+2026-12-15,Veg puff,36,18.0
+2026-12-15,Egg puff,28,22.0
+2026-12-15,Chocolate cake slice,13,65.0
+2026-12-15,Butter cookies 200g,6,90.0
+2026-12-15,Rusk packet,15,42.0
+2026-12-15,Cold coffee,10,45.0
+2026-12-15,Masala chai,66,12.0
+2026-12-15,Birthday cake 500g,1,380.0
+2026-12-16,Butter croissant,21,40.0
+2026-12-16,Brown bread,12,45.0
+2026-12-16,Veg puff,51,18.0
+2026-12-16,Egg puff,27,22.0
+2026-12-16,Chocolate cake slice,23,65.0
+2026-12-16,Butter cookies 200g,6,90.0
+2026-12-16,Rusk packet,10,42.0
+2026-12-16,Cold coffee,22,45.0
+2026-12-16,Masala chai,62,12.0
+2026-12-16,Birthday cake 500g,4,380.0
+2026-12-17,Butter croissant,21,40.0
+2026-12-17,Brown bread,8,45.0
+2026-12-17,Veg puff,34,18.0
+2026-12-17,Egg puff,41,20.0
+2026-12-17,Chocolate cake slice,7,65.0
+2026-12-17,Butter cookies 200g,8,90.0
+2026-12-17,Rusk packet,12,42.0
+2026-12-17,Cold coffee,11,45.0
+2026-12-17,Masala chai,68,12.0
+2026-12-18,Butter croissant,23,40.0
+2026-12-18,Brown bread,15,45.0
+2026-12-18,Veg puff,47,18.0
+2026-12-18,Egg puff,20,22.0
+2026-12-18,Chocolate cake slice,10,65.0
+2026-12-18,Butter cookies 200g,2,90.0
+2026-12-18,Rusk packet,13,42.0
+2026-12-18,Cold coffee,12,45.0
+2026-12-18,Masala chai,77,12.0
+2026-12-18,Birthday cake 500g,2,380.0
+2026-12-19,Butter croissant,26,40.0
+2026-12-19,Brown bread,7,45.0
+2026-12-19,Veg puff,61,18.0
+2026-12-19,Egg puff,31,22.0
+2026-12-19,Chocolate cake slice,12,65.0
+2026-12-19,Butter cookies 200g,10,90.0
+2026-12-19,Rusk packet,7,42.0
+2026-12-19,Cold coffee,25,41.5
+2026-12-19,Masala chai,69,11.0
+2026-12-19,Birthday cake 500g,1,380.0
+2026-12-20,Butter croissant,22,40.0
+2026-12-20,Veg puff,43,18.0
+2026-12-20,Egg puff,46,22.0
+2026-12-20,Chocolate cake slice,17,65.0
+2026-12-20,Butter cookies 200g,13,90.0
+2026-12-20,Rusk packet,13,42.0
+2026-12-20,Cold coffee,8,45.0
+2026-12-20,Masala chai,57,12.0
+2026-12-20,Birthday cake 500g,1,380.0
+2026-12-21,Butter croissant,23,40.0
+2026-12-21,Brown bread,29,41.5
+2026-12-21,Veg puff,36,18.0
+2026-12-21,Egg puff,34,22.0
+2026-12-21,Chocolate cake slice,4,65.0
+2026-12-21,Butter cookies 200g,8,90.0
+2026-12-21,Rusk packet,7,42.0
+2026-12-21,Cold coffee,7,45.0
+2026-12-21,Masala chai,55,12.0
+2026-12-22,Butter croissant,24,40.0
+2026-12-22,Brown bread,18,45.0
+2026-12-22,Veg puff,46,16.5
+2026-12-22,Egg puff,41,22.0
+2026-12-22,Chocolate cake slice,12,65.0
+2026-12-22,Butter cookies 200g,10,90.0
+2026-12-22,Rusk packet,12,42.0
+2026-12-22,Cold coffee,13,45.0
+2026-12-22,Masala chai,81,12.0
+2026-12-22,Birthday cake 500g,2,380.0
+2026-12-23,Butter croissant,23,40.0
+2026-12-23,Brown bread,18,45.0
+2026-12-23,Veg puff,40,18.0
+2026-12-23,Egg puff,34,22.0
+2026-12-23,Chocolate cake slice,10,65.0
+2026-12-23,Butter cookies 200g,7,90.0
+2026-12-23,Rusk packet,12,42.0
+2026-12-23,Cold coffee,22,45.0
+2026-12-23,Masala chai,81,12.0
+2026-12-23,Birthday cake 500g,1,380.0
+2026-12-24,Butter croissant,14,40.0
+2026-12-24,Brown bread,15,45.0
+2026-12-24,Veg puff,39,18.0
+2026-12-24,Egg puff,35,22.0
+2026-12-24,Chocolate cake slice,17,65.0
+2026-12-24,Butter cookies 200g,17,90.0
+2026-12-24,Rusk packet,8,42.0
+2026-12-24,Cold coffee,15,45.0
+2026-12-24,Masala chai,62,11.0
+2026-12-24,Birthday cake 500g,1,380.0
+2026-12-25,Butter croissant,11,40.0
+2026-12-25,Brown bread,13,45.0
+2026-12-25,Veg puff,29,16.5
+2026-12-25,Egg puff,33,22.0
+2026-12-25,Chocolate cake slice,17,65.0
+2026-12-25,Butter cookies 200g,6,90.0
+2026-12-25,Rusk packet,13,42.0
+2026-12-25,Cold coffee,18,45.0
+2026-12-25,Masala chai,70,11.0
+2026-12-26,Butter croissant,24,40.0
+2026-12-26,Brown bread,10,45.0
+2026-12-26,Veg puff,44,18.0
+2026-12-26,Egg puff,33,22.0
+2026-12-26,Chocolate cake slice,18,65.0
+2026-12-26,Butter cookies 200g,17,90.0
+2026-12-26,Rusk packet,7,42.0
+2026-12-26,Cold coffee,14,45.0
+2026-12-26,Masala chai,75,12.0

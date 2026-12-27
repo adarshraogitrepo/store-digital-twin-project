@@ -37,6 +37,8 @@ Open the **Data** page. It shows what each file should look like, with examples 
 
 Your files do not have to match our format. `twin/importer.py` works out what each file is and which column is which, and you can correct it before building. It copes with other column names, title lines, `;` or tab separators, day-first dates, "Rs 1,200", total rows, bill-by-bill lines, and tables with one column per product or per day. It uses rules and spelling similarity, not a trained model, so every guess can be explained.
 
+`sample_uploads/` has five practice sets, including files that should be refused, with the result to expect for each.
+
 What is missing gets estimated, and the app lists every assumption. The estimates cost accuracy. On the demo shop at 20 Oct 2026 the risk of running out of cash comes out as:
 
 | Files given | Risk shown |

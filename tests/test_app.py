@@ -1,4 +1,5 @@
 """Opens every page of the app without a browser and fails on any error."""
+import glob
 import os
 
 import pytest
@@ -54,3 +55,25 @@ def test_upload_without_optional_files(page):
     own = {**twin, "data": {k: v for k, v in twin["data"].items() if k not in ("bills", "peers")}}
     app = open_page(page, when="own", own=own, own_id=1)
     assert app.session_state["when"] == "own"
+
+
+def upload(folder, cash):
+    """Upload one of the practice sets in a fresh browser session and build the shop."""
+    files = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "sample_uploads", folder, "*")))
+    app = open_page("data")
+    app.get("file_uploader")[0].set_value([(os.path.basename(f), open(f, "rb").read(), "text/csv") for f in files]).run()
+    app.number_input(key="cash_now").set_value(cash).run()
+    next(b for b in app.button if b.label == "Build my shop").click().run()
+    assert not app.exception, app.exception
+    return app
+
+
+def test_two_people_uploading_do_not_see_each_others_shop():
+    """Results are cached for everyone using the app, so each upload needs its own label."""
+    first, second = upload("2_bakery_wide_table", 60000), upload("4_pet_shop_many_products", 150000)
+    assert first.session_state["own_id"] != second.session_state["own_id"]
+    for app, product in ((first, "Veg puff"), (second, "Dog treats")):
+        for page in ("shop", "stock"):
+            app.switch_page(f"app_pages/{page}.py").run()
+            assert not app.exception, app.exception
+        assert product in set(app.dataframe[0].value["product"])

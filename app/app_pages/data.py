@@ -1,6 +1,7 @@
 import hashlib
 import io
 import os
+import uuid
 import zipfile
 
 import pandas as pd
@@ -171,7 +172,7 @@ with st.card("Use your own shop's files", icon=":material/upload_file:", caption
                     st.error(str(e), title="Could not build the shop", icon=":material/error:")
                 else:
                     st.session_state.update(own=twin, own_report=rep, own_notes=said, own_lost=[k for k in ("purchases", "expenses") if k not in parts],
-                                            own_id=st.session_state.get("own_id", 0) + 1, go_own=True)
+                                            own_id=uuid.uuid4().hex, go_own=True)
                     st.rerun()
 
 mine = "own_report" in st.session_state

@@ -23,7 +23,8 @@ After each finished module: update this file and make a git commit.
 | 3D shop (26, 27) | Follows light and dark, and plays one simulated future day by day |
 | Smart CSV upload | `twin/importer.py` and the Data page: format guide, templates, column matching the user can correct, listed assumptions |
 | Evaluation (36) | `reports/` |
-| Tests | 80 |
+| Practice files | `sample_uploads/`: 5 sets with expected results, all tried in Chrome. They exposed a bug where one upload could show another person's shop, now fixed |
+| Tests | 81 |
 | README and viva notes | 22 questions |
 
 ## Changes from the brief

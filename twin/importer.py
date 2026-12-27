@@ -414,7 +414,7 @@ def assemble(parts, margin=0.18, monthly_costs=0.0):
         said.append(f"{s.loc[no_price, 'product'].nunique()} products without any price were left out.")
         s = s[~no_price]
     # many lines a day -> one row per product per day. Returns (negative units) are taken off.
-    rows = len(s)
+    rows = int((s["qty"] != 0).sum())
     s = s.assign(value=s["qty"] * s["unit_price"]).groupby(["date", "product"], as_index=False)[["qty", "value"]].sum()
     s = s[s["qty"] > 0]
     if s.empty:

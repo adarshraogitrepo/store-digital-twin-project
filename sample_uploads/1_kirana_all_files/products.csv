@@ -1,0 +1,26 @@
+product,category,cost,mrp,ref_price,shelf_life,supplier
+Rice 5kg,staples,280,340.0,325.0,,S1
+Atta 5kg,staples,215,260.0,250.0,,S1
+Toor dal 1kg,staples,140,175.0,165.0,,S1
+Sugar 1kg,staples,40,50.0,47.0,,S1
+Sunflower oil 1L,staples,118,150.0,140.0,,S1
+Biscuits,snacks,8,10.0,9.5,,S2
+Chips,snacks,16,20.0,19.0,,S2
+Instant noodles,snacks,12,15.0,14.0,,S2
+Chocolate bar,snacks,38,50.0,47.0,,S2
+Soap,care,32,42.0,40.0,,S2
+Toothpaste,care,70,95.0,90.0,,S2
+Shampoo bottle,care,150,200.0,190.0,,S2
+Cold drink 750ml,beverages,30,40.0,38.0,,S3
+Fruit juice 1L,beverages,80,110.0,105.0,120.0,S3
+Tea powder 250g,beverages,110,140.0,132.0,,S3
+Milk 500ml,dairy,24,28.0,27.0,3.0,S4
+Curd 400g,dairy,28,35.0,33.0,6.0,S4
+Paneer 200g,dairy,70,90.0,85.0,7.0,S4
+Bread,dairy,32,40.0,38.0,4.0,S4
+Eggs tray,dairy,150,195.0,185.0,12.0,S4
+Tomato kg,produce,22,,36.0,6.0,S5
+Onion kg,produce,26,,38.0,25.0,S5
+Potato kg,produce,22,,32.0,30.0,S5
+Sweets box 250g,festival,110,170.0,160.0,15.0,S6
+Dry fruits pack,festival,190,280.0,265.0,,S6
