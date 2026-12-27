@@ -2,6 +2,7 @@
 
   python -m twin.evaluate            everything (a few minutes)
   python -m twin.evaluate --quick    fewer simulated shops for the cash-warning check
+  python -m twin.evaluate --only shoppers            baskets, customers, footfall, new products
   python -m twin.evaluate --only reorder pricing     just these parts
 """
 import argparse
@@ -164,6 +165,47 @@ def eval_pricing(twins, true):
     save(pd.DataFrame([dict(price_recommendations_checked=checked, broken_limits=len(broken))]), "pricing_limits")
 
 
+def eval_shoppers(twin):
+    """Baskets, customer types, lost customers, footfall and new products, each against the hidden truth."""
+    from scipy.stats import spearmanr
+    from sklearn.metrics import adjusted_rand_score
+
+    from . import customers, footfall, market
+    with open(os.path.join(DATA, "truth.json")) as f:
+        truth = json.load(f)
+    people = pd.read_csv(os.path.join(DATA, "truth_customers.csv"), parse_dates=["stopped"])
+    bills, peers = twin["data"]["bills"], twin["data"]["peers"]
+
+    table, _, scores = customers.segments(customers.customer_table(bills, twin["products"]))
+    joined = customers.at_risk(table).merge(people, on="customer")
+    save(pd.DataFrame([dict(customers=len(joined), groups_found=max(scores, key=scores.get), true_groups=people["type"].nunique(),
+                            silhouette=max(scores.values()), agreement_with_truth=adjusted_rand_score(joined["type"], joined["segment"]))]),
+         "customer_segments")
+    left, rows = joined["stopped"].notna(), []
+    for name, flag in (("Personal habit (ours)", joined["at_risk"]), ("Not seen for 14 days", joined["days_silent"] > 14),
+                       ("Not seen for 30 days", joined["days_silent"] > 30)):
+        rows.append(dict(rule=name, really_left=int(left.sum()), flagged=int(flag.sum()),
+                         precision=(flag & left).sum() / max(flag.sum(), 1), recall=(flag & left).sum() / left.sum()))
+    save(pd.DataFrame(rows), "customer_churn")
+
+    planted, rows = {frozenset(p) for p in truth["pairs"]}, []
+    for name, seg, order in (("Plain lift", None, "lift"), ("Lift within shopper type (ours)", table.set_index("customer")["segment"], "true_lift")):
+        t = customers.basket_pairs(bills, seg).sort_values(order, ascending=False)
+        found = [frozenset(p) in planted for p in zip(t["if_buys"], t["also_buys"])]
+        rows.append(dict(method=name, planted_pairs=len(planted), planted_in_top_5=sum(found[:5]), pairs_called_real=int(t["real"].sum()),
+                         of_which_planted=int(t.loc[t["real"], ["if_buys", "also_buys"]].apply(lambda r: frozenset(r) in planted, axis=1).sum())))
+    save(pd.DataFrame(rows), "basket_recovery")
+    save(footfall.backtest(footfall.hourly_counts(bills)), "footfall_backtest")
+
+    t = market.hide_one_test(twin, peers)
+    save(pd.DataFrame([dict(method="Scaled to our size and category (ours)", wape=wape(t["real"], t["ours"]),
+                            inside_80pct_range=((t["real"] >= t["low"]) & (t["real"] <= t["high"])).mean()),
+                       dict(method="Plain average of peers", wape=wape(t["real"], t["peer_average"]))]), "new_product_test")
+    n = market.stock_next(twin, peers)
+    true_profit = n["product"].map(truth["new_product_units_per_day"]) * (n["price"] - n["cost"])
+    save(pd.DataFrame([dict(new_products=len(n), rank_agreement=spearmanr(n["profit_per_month"], true_profit)[0])]), "new_product_ranking")
+
+
 def eval_cash_fan(twins, data):
     """Did real cash stay inside the predicted band? (20 Oct 2026 start: the twin has not seen what follows.)"""
     from .config import OPENING_CASH
@@ -188,7 +230,7 @@ def eval_cash_fan(twins, data):
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--quick", action="store_true")
-    parts = ["forecast", "elasticity", "cash", "reorder", "pricing", "warnings"]
+    parts = ["forecast", "elasticity", "cash", "reorder", "pricing", "shoppers", "warnings"]
     args.add_argument("--only", nargs="+", choices=parts, default=parts)
     args = args.parse_args()
     start = time.time()
@@ -206,7 +248,7 @@ def main():
         eval_forecast(History(panel), truth)
     if "elasticity" in args.only:
         eval_elasticity(panel, true)
-    if {"cash", "reorder", "pricing"} & set(args.only):
+    if {"cash", "reorder", "pricing", "shoppers"} & set(args.only):
         for d in DEMO_DATES:                              # rebuild so saved twins match the current code
             if os.path.exists(twin_path(d)):
                 os.remove(twin_path(d))
@@ -217,6 +259,8 @@ def main():
         eval_reorder(twins[LATEST])
     if "pricing" in args.only:
         eval_pricing(twins, true)
+    if "shoppers" in args.only:
+        eval_shoppers(twins[LATEST])
     if "warnings" in args.only:
         eval_warnings(range(101, 103) if args.quick else range(101, 109))
     print(f"\nReports written to {REPORTS} in {(time.time() - start) / 60:.1f} minutes")

@@ -1,0 +1,4 @@
+rule,really_left,flagged,precision,recall
+Personal habit (ours),32,33,0.9696969696969697,1.0
+Not seen for 14 days,32,45,0.7111111111111111,1.0
+Not seen for 30 days,32,34,0.8823529411764706,0.9375

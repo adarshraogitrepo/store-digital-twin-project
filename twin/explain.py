@@ -118,7 +118,7 @@ def alerts(twin, summary, waste, report, suppliers):
     out = []
     p = summary["crunch_probability"]
     if p >= 0.2:
-        out.append((p, "Cash", f"{p:.0%} chance of running out of cash, most likely around {summary['first_day']:%d %b}. "
+        out.append((0.5 + p / 2, "Cash", f"{p:.0%} chance of running out of cash, most likely around {summary['first_day']:%d %b}. "
                                f"A buffer of {rupees(summary['needed_buffer'])} would cover 9 in 10 futures."))
     fdate, name = next_festival(twin["today"] + pd.Timedelta(days=1))
     if fdate is not None and (fdate - twin["today"]).days <= 30:

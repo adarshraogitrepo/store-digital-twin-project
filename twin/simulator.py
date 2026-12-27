@@ -112,6 +112,8 @@ def simulate(twin, n_paths=1000, days=90, seed=0, scenario=None, rule=None, elas
     out = {k: np.zeros((N, P)) for k in ("sold", "lost", "waste", "waste7", "stockout_days", "revenue_p", "avg_stock", "orders")}
     cash, revenue, bills_p = np.zeros((N, T)), np.zeros((N, T)), np.zeros((T, P))
     demand_total = np.zeros((N, T, P), dtype=np.float32)
+    # one single future (path 0) kept day by day, so the 3D shop can be played like a film
+    story = dict(stock=np.zeros((T, P)), low=np.zeros((T, P), bool), expiring=np.zeros((T, P), bool))
     balance = np.full(N, twin["cash0"], float)
 
     for t in range(T):
@@ -148,6 +150,8 @@ def simulate(twin, n_paths=1000, days=90, seed=0, scenario=None, rule=None, elas
             out["waste7"] += expired
         out["revenue_p"] += sold * price[t]
         out["avg_stock"] += left / T
+        story["stock"][t], story["low"][t] = left[0], left[0] <= small_s[t]
+        story["expiring"][t] = lots[0, :, :3].sum(1) > f["mean"][t + 1: t + 3].sum(0) + 0.5     # more than two days can sell
         # 5. reorder at closing time
         position = left + on_order
         order = np.where((position <= small_s[t]) & ~paused, np.ceil(np.maximum(big_S[t] - position, 0)), 0)
@@ -164,6 +168,6 @@ def simulate(twin, n_paths=1000, days=90, seed=0, scenario=None, rule=None, elas
         cash[:, t] = balance
 
     out.update(cash=cash, revenue=revenue, days=T, dates=twin["future_dates"][:T], bills_by_product=bills_p,
-               supplier_payments=due[:, :T], fixed=fixed, demand=demand_total, final_stock=left)
+               supplier_payments=due[:, :T], fixed=fixed, demand=demand_total, final_stock=left, story=story)
     out["profit"] = out["revenue_p"].sum(1) - ((out["sold"] + out["waste"]) * cost).sum(1) - fixed.sum()
     return out
