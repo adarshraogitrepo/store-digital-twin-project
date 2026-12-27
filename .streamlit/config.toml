@@ -1,7 +1,46 @@
+# Both [theme.light] and [theme.dark] are set, so the top-right menu offers Light, Dark or System.
 [theme]
-base = "light"
-primaryColor = "#257de0"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+baseFontSize = 15
+headingFontSizes = ["30px", "22px", "18px", "16px", "15px", "14px"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 700
+baseRadius = "0.75rem"
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#0F766E"
+backgroundColor = "#FBFCFC"
+secondaryBackgroundColor = "#EEF3F3"
+textColor = "#14201F"
+linkColor = "#0F766E"
+borderColor = "#DCE5E4"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+chartSequentialColors = ["#EAF5F4", "#D0EAE7", "#AEDAD5", "#86C7C0", "#5DB1A9", "#379A91", "#1A847B", "#0F6F67", "#0B5851", "#07413C"]
+
+[theme.dark]
+primaryColor = "#1D9A8E"
+backgroundColor = "#0D1414"
+secondaryBackgroundColor = "#172121"
+textColor = "#E6EEED"
+linkColor = "#5EC9BE"
+borderColor = "#263333"
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+chartSequentialColors = ["#122322", "#143230", "#164340", "#185551", "#1A6963", "#1D7E77", "#28958C", "#45ADA4", "#74C6BE", "#A9DED9"]
+
+[theme.light.sidebar]
+backgroundColor = "#F1F6F5"
+secondaryBackgroundColor = "#E2EBEA"
+
+[theme.dark.sidebar]
+backgroundColor = "#0A1010"
+secondaryBackgroundColor = "#172121"
+
 [browser]
 gatherUsageStats = false
+
 [server]
 address = "localhost"

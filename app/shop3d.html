@@ -3,27 +3,55 @@
 <head>
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; height: 100%; font-family: "Source Sans Pro", system-ui, sans-serif; color: #191919; }
-  #scene { position: relative; width: 100%; height: 100%; overflow: hidden; background: #eef1f4; border-radius: 8px; }
-  canvas { display: block; touch-action: none; cursor: grab; }
-  .panel { position: absolute; background: rgba(255,255,255,.94); border-radius: 6px; padding: 8px 12px; font-size: 13px; line-height: 1.6; }
-  #legend { left: 12px; bottom: 12px; }
-  #note { left: 12px; top: 12px; }
-  #tip { display: none; pointer-events: none; max-width: 240px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  :root { --ink: #14201f; --bg: #eaf0f1; --panel: rgba(255,255,255,.93); --line: #0F766E; color-scheme: light; }
+  .dark { --ink: #e6eeed; --bg: #10191a; --panel: rgba(23,33,33,.93); --line: #5ec9be; color-scheme: dark; }
+  html, body { margin: 0; height: 100%; font-family: Geist, system-ui, sans-serif; color: var(--ink); }
+  #scene { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); border-radius: 12px; }
+  canvas { display: block; } #scene > canvas { touch-action: none; cursor: grab; }
+  .panel { position: absolute; background: var(--panel); border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.6; }
+  #legend { right: 12px; top: 12px; }
+  #note { left: 12px; top: 12px; max-width: 46%; }
+  #film { left: 12px; right: 12px; bottom: 12px; display: flex; gap: 14px; align-items: center; }
+  #film button { border: 0; border-radius: 8px; background: #0F766E; color: #fff; font: 600 13px inherit; padding: 9px 14px; cursor: pointer; min-width: 78px; }
+  #film button:focus-visible, #film input:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+  #film input { flex: 1; accent-color: var(--line); min-width: 80px; }
+  #when { min-width: 150px; font-weight: 600; } #cash { min-width: 118px; text-align: right; } #cash.minus { color: #eb6263; font-weight: 700; }
+  #spark { width: 150px; height: 40px; }
+  #tip { display: none; pointer-events: none; max-width: 240px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   .key { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; border-radius: 2px; }
+  @media (max-width: 640px) { #spark, #note { display: none; } #when { min-width: 0; } #film { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
 <div id="scene">
   <div id="note" class="panel">Illustrative layout, not a real shop. Drag to turn, scroll to zoom, hover or tap a box.</div>
   <div id="legend" class="panel"></div>
+  <div id="film" class="panel">
+    <button id="play">Play</button>
+    <input id="day" type="range" min="0" value="0" aria-label="Day">
+    <span id="when"></span><canvas id="spark" width="300" height="80" aria-hidden="true"></canvas><span id="cash"></span>
+  </div>
   <div id="tip" class="panel"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const SHOP = __DATA__;      // filled in by app.py from the simulator
+const SHOP = __DATA__;      // filled in by app_pages/shop.py from the simulator
 const COLOURS = { ok: 0x0ca30c, low: 0xf2a600, expiring: 0xd03b3b, dead: 0x8a8a86 };
 const LABELS = { ok: "Healthy stock", low: "Low or empty: reorder", expiring: "May expire within 2 days", dead: "Dead stock" };
+const SKINS = {
+  true: { back: 0x10191a, floor: 0x26312f, wall: 0x1b2625, side: 0x172120, wood: 0x6f5438, wood2: 0x5d462f, label: "rgba(23,33,33,.92)", ink: "#e6eeed", line: "#5ec9be" },
+  false: { back: 0xeaf0f1, floor: 0xd9d2c5, wall: 0xf7f3ea, side: 0xf1ece1, wood: 0xb98d5f, wood2: 0xa87c50, label: "rgba(255,255,255,.92)", ink: "#14201f", line: "#0F766E" },
+};
+// Python hears about a light/dark switch one rerun late, so look at the app's own background colour
+function isDark() {
+  try {
+    const app = window.parent.document.querySelector(".stApp");
+    const rgb = getComputedStyle(app).backgroundColor.match(/[\d.]+/g).map(Number);
+    return rgb[0] + rgb[1] + rgb[2] < 384;
+  } catch (e) { return SHOP.dark; }
+}
+let dark = isDark(), SKIN = SKINS[dark];
+document.documentElement.classList.toggle("dark", dark);
 const box = document.getElementById("scene"), tip = document.getElementById("tip");
 
 const legend = document.getElementById("legend");
@@ -37,11 +65,13 @@ function addKey(style, text) {
 
 if (typeof THREE === "undefined") {
   document.getElementById("note").textContent = "The 3D library could not load (no internet?). The table below shows the same information.";
+  document.getElementById("film").style.display = "none";
 } else { start(); }
 
 function start() {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xeef1f4);
+  scene.background = new THREE.Color(SKIN.back);
+  const painted = [], labels = [];
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -51,55 +81,109 @@ function start() {
   sun.position.set(4, 10, 8); scene.add(sun);
 
   const block = (w, h, d, colour, x, y, z) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: colour }));
+    const named = typeof colour === "string";              // a name from SKINS, repainted when the theme changes
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: named ? SKIN[colour] : colour }));
+    if (named) painted.push([m.material, colour]);
     m.position.set(x, y, z); scene.add(m); return m;
   };
-  block(15, 0.1, 11, 0xd9d2c5, 0, -0.05, 0);          // floor
-  block(15, 4, 0.1, 0xf7f3ea, 0, 2, -5.5);            // back wall
-  block(0.1, 4, 11, 0xf1ece1, -7.5, 2, 0);            // side wall
+  block(15, 0.1, 11, "floor", 0, -0.05, 0);          // floor
+  block(15, 4, 0.1, "wall", 0, 2, -5.5);            // back wall
+  block(0.1, 4, 11, "side", -7.5, 2, 0);            // side wall
   block(3.4, 1.05, 0.9, 0x9a6b43, 4.4, 0.52, 4.3);    // counter
   block(0.5, 0.35, 0.4, 0x333a42, 4.9, 1.22, 4.3);    // till
   label("Counter", 4.4, 1.85, 4.3);
 
   // shelves: two rows of three, each product gets a cell holding up to 8 small boxes
-  const targets = [], perRow = 3;
+  const targets = [], all = [], perRow = 3;
   SHOP.shelves.forEach((shelf, i) => {
     const cx = (i % perRow - 1) * 4.6, cz = i < perRow ? -4.4 : 0.2;
     const levels = 2, cols = Math.max(1, Math.ceil(shelf.items.length / levels)), width = 3.8;
-    for (let l = 0; l <= levels; l++) block(width, 0.07, 1, 0xb98d5f, cx, 0.25 + l * 0.95, cz);
-    for (const s of [-1, 1]) block(0.07, 2.2, 1, 0xa87c50, cx + s * width / 2, 1.1, cz);
+    for (let l = 0; l <= levels; l++) block(width, 0.07, 1, "wood", cx, 0.25 + l * 0.95, cz);
+    for (const s of [-1, 1]) block(0.07, 2.2, 1, "wood2", cx + s * width / 2, 1.1, cz);
     label(shelf.name, cx, 2.65, cz);
     shelf.items.forEach((item, k) => {
       const cell = width / cols, x0 = cx - width / 2 + cell * (k % cols + 0.5);
       const y0 = 0.29 + (levels - 1 - Math.floor(k / cols)) * 0.95;
-      const count = Math.max(1, Math.round(item.fill * 8)), size = Math.min(0.26, cell / 4.6);
-      for (let n = 0; n < count; n++) {
-        const m = block(size, size, size, COLOURS[item.status], x0 + (n % 4 - 1.5) * size * 1.08,
+      const size = Math.min(0.26, cell / 4.6);
+      item.boxes = [];
+      for (let n = 0; n < 8; n++) {
+        const m = block(size, size, size, 0xffffff, x0 + (n % 4 - 1.5) * size * 1.08,
                         y0 + size / 2 + Math.floor(n / 4) * size * 1.05, cz + 0.2);
-        if (item.stock <= 0) { m.material.transparent = true; m.material.opacity = 0.35; }
-        m.userData = item; targets.push(m);
+        m.material.transparent = true;
+        m.userData = item; item.boxes.push(m); targets.push(m);
       }
+      all.push(item);
       if (item.markdown) {
         const o = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(size * 4.8, 0.66, 0.5)),
                                          new THREE.LineBasicMaterial({ color: 0x257de0 }));
-        o.position.set(x0, y0 + 0.34, cz + 0.2); scene.add(o);
+        o.position.set(x0, y0 + 0.34, cz + 0.2); scene.add(o); item.outline = o;
       }
     });
   });
 
   function label(text, x, y, z) {
     const c = document.createElement("canvas"); c.width = 512; c.height = 96;
-    const g = c.getContext("2d");
-    g.font = "600 46px system-ui, sans-serif"; g.textAlign = "center"; const w = g.measureText(text).width + 44;
-    g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(256 - w / 2, 12, w, 72); g.fillStyle = "#191919";
-    g.fillText(text, 256, 62);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+    const texture = new THREE.CanvasTexture(c);
+    const paint = () => {
+      const g = c.getContext("2d");
+      g.clearRect(0, 0, 512, 96);
+      g.font = "600 46px system-ui, sans-serif"; g.textAlign = "center"; const w = g.measureText(text).width + 44;
+      g.fillStyle = SKIN.label; g.fillRect(256 - w / 2, 12, w, 72); g.fillStyle = SKIN.ink;
+      g.fillText(text, 256, 62);
+      texture.needsUpdate = true;
+    };
+    paint(); labels.push(paint);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
     s.scale.set(2.7, 0.51, 1); s.position.set(x, y, z); scene.add(s);
   }
 
+  // the film: day 0 is today, later days are one simulated future
+  const money = v => (v < 0 ? "-" : "") + "Rs " + Math.abs(v).toLocaleString("en-IN");
+  const slider = document.getElementById("day"), play = document.getElementById("play"), last = SHOP.cash.length - 1;
+  let day = 0, timer = null;
+  slider.max = last;
+  function show(d) {
+    day = d; slider.value = d;
+    for (const item of all) {
+      const count = Math.min(8, Math.max(1, Math.round(item.stock[d] / item.full * 8)));
+      item.boxes.forEach((m, n) => {
+        m.visible = n < count;
+        m.material.color.setHex(COLOURS[item.status[d]]);
+        m.material.opacity = item.stock[d] <= 0 ? 0.3 : 1;
+      });
+      if (item.outline) item.outline.visible = d === 0;      // markdowns are planned for today only
+    }
+    document.getElementById("when").textContent = SHOP.days[d] + (SHOP.festivals[d] ? " (" + SHOP.festivals[d] + ")" : d ? "" : " (today)");
+    slider.setAttribute("aria-valuetext", SHOP.days[d]);
+    const c = document.getElementById("cash");
+    c.textContent = "Cash " + money(SHOP.cash[d]); c.className = SHOP.cash[d] < 0 ? "minus" : "";
+    spark(d); draw();
+  }
+  function spark(d) {
+    const g = document.getElementById("spark").getContext("2d"), v = SHOP.cash, lo = Math.min(0, ...v), hi = Math.max(...v);
+    const x = i => 4 + i / last * 292, y = q => 74 - (q - lo) / (hi - lo || 1) * 68;
+    g.clearRect(0, 0, 300, 80);
+    const line = (n, alpha) => {
+      g.globalAlpha = alpha; g.lineWidth = 4; g.strokeStyle = SKIN.line; g.beginPath();
+      for (let i = 0; i <= n; i++) g.lineTo(x(i), y(v[i]));
+      g.stroke(); g.globalAlpha = 1;
+    };
+    g.fillStyle = "#d8433f"; g.fillRect(0, y(0), 300, 1.5);   // the zero line
+    line(last, 0.3); line(d, 1);
+    g.beginPath(); g.arc(x(d), y(v[d]), 6, 0, 7); g.fillStyle = SKIN.ink; g.fill();
+  }
+  function stop() { clearInterval(timer); timer = null; play.textContent = "Play"; }
+  play.onclick = () => {
+    if (timer) return stop();
+    if (day === last) show(0);
+    play.textContent = "Pause";
+    timer = setInterval(() => day < last ? show(day + 1) : stop(), 260);
+  };
+  slider.oninput = () => { stop(); show(+slider.value); };
+
   // small orbit control: angles and distance around a fixed point
-  let turn = 0.22, tilt = 0.62, dist = 14.5, drag = null;
-  const el = renderer.domElement, centre = new THREE.Vector3(0, 0.9, -0.8);
+  let turn = 0.22, tilt = 0.62, dist = 15.5, drag = null;
+  const el = renderer.domElement, centre = new THREE.Vector3(0, 0.2, 0.5);
   el.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
   el.addEventListener("pointerup", () => { drag = null; });
   el.addEventListener("pointermove", e => {
@@ -119,13 +203,13 @@ function start() {
     const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     mouse.set(x / r.width * 2 - 1, -(y / r.height) * 2 + 1);
     ray.setFromCamera(mouse, camera);
-    const hit = ray.intersectObjects(targets)[0];
+    const hit = ray.intersectObjects(targets.filter(m => m.visible))[0];
     if (!hit) { tip.style.display = "none"; return; }
     const d = hit.object.userData;
     tip.textContent = "";
     const b = document.createElement("strong"); b.textContent = d.name;
     tip.append(b);
-    for (const t of [LABELS[d.status], `${d.stock} units on the shelf`, d.detail, d.markdown].filter(Boolean)) {
+    for (const t of [LABELS[d.status[day]], `${d.stock[day]} units on the shelf`, `Sells about ${d.perDay.toFixed(1)} a day`, day ? "" : d.markdown].filter(Boolean)) {
       const p = document.createElement("div"); p.textContent = t; tip.append(p);
     }
     tip.style.display = "block";
@@ -142,7 +226,17 @@ function start() {
     if (!w || !h) return;
     renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); draw();
   }
-  new ResizeObserver(fit).observe(box); fit();
+  new ResizeObserver(fit).observe(box); fit(); show(0);
+
+  setInterval(() => {
+    if (isDark() === dark) return;
+    dark = !dark; SKIN = SKINS[dark];
+    document.documentElement.classList.toggle("dark", dark);
+    scene.background.setHex(SKIN.back);
+    painted.forEach(([material, name]) => material.color.setHex(SKIN[name]));
+    labels.forEach(paint => paint());
+    show(day);
+  }, 500);
 }
 </script>
 </body>
